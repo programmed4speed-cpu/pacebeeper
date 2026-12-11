@@ -69,7 +69,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
   <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
   <p>Build your workout, hit start, and run to the beeps. A countdown starts the first rep, rest runs on its own, and the next rep starts right after.</p>
   <p class="wip">Still a work in progress. New features are coming, and feedback is welcome in our DMs.</p>
-  <div class="freecta"><b>FREE for the first 10 users</b><span>DM @programmed4speed for a free code, or unlock it for $2.99.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Get my free code</a></div>
+  <div class="freecta"><b>FREE for the first users</b><span>DM @programmed4speed for a free code, or buy it once for $2.99 and keep it forever.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Get my free code</a></div>
 </div></header>
 
 <section class="band"><div class="wrap main">
@@ -91,9 +91,9 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
     <audio id="aud" preload="auto" playsinline></audio>
     <dialog id="ud" class="lsd" aria-labelledby="udT">
       <h2 id="udT">Unlock the P4S Pace Beeper</h2>
-      <div class="freebox"><b>Get it FREE with a code</b><span>The first 10 users get it free. DM <b>@programmed4speed</b> on Instagram for your free code, tap Buy, and enter it at checkout. Your total becomes $0.00.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM for my free code</a></div>
-      <p><b>Or $2.99, one time.</b> Every feature, plus all updates while it's in beta. It unlocks right after checkout.</p>
-      <label>Already have an unlock code? Enter it here<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
+      <div class="freebox"><b>Get it FREE with a code</b><span>The first users get it free. DM <b>@programmed4speed</b> on Instagram for your free code, then type it in the box below.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM for my free code</a></div>
+      <p><b>Or buy it for $2.99, one time.</b> Pay securely with Stripe and it unlocks right away. No code needed, you never pay again, and you get every future update.</p>
+      <label>Have a code from our DMs? Enter it here<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
       <p class="small" id="umsg" role="status"></p>
       <div class="lsb"><button class="btn" id="uGo" type="button">Unlock</button><a class="btn ghost ubuy" id="uBuy" href="https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06">Buy for $2.99</a></div>
       <button class="ux" id="uClose" type="button" aria-label="Close">×</button>
@@ -432,16 +432,18 @@ $('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!unlocked()){
 /* ---------- unlock ($2.99 or a free code) ---------- */
 const UK='pacebeeper.unlock',BUY_URL='https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06';
 const UH=new Set(["f0b9f81e55e582c28a4cfd50","753bf9d9518f31e0d4d57f58", "b2bd9821f477a1e663b0adfa", "9e50706767e7aadbc2ffdd1a", "7e08dafb339b1fe81b9c4473", "f395f48d362c8b3827d3b05f", "28f7a00b99c1f98a65046911", "7f4a7fb0f5452c799f5627c1", "6f4fdedf57d275aa8ecf0775", "f012d081ab32c953809ac128", "39b502029af0bf9302924716", "642c3ebdbf3a0f966498954f", "2da2f51a0b2889bf8cad2d43", "e51110db2af6e89a229f1b3d", "c235390d88649a3aa276b8a9", "67dff9cbf070da0a157455b7", "2992bd7215530bdb891a3a46", "e524a4609929271b4e914ede", "de44631b4304469ad3527d55", "ba3af1ea75761fbb104d16b9", "dc89f89b8a5a096cf961e272", "585b07440df31d1ab95b73f0", "a52844fbc1b32c3102dbe82b", "fbbf14c40bdecf33a96d3cf6", "d6fabbf6dbe4e9995d486b9b", "89f826122679e9fbc315c675", "b138e82c3fd61516ace89329", "2fb3bd89d9e85b6b1f15940d", "453ab63e4760ec6a22618e01", "4fb8da32f61e6fc12e70ba74", "665b9a10dc5bb592e9606f59", "0bba5bc2e3250c429d3451f4", "cfe4e7db7000cd16499cc64b", "546f968d4ee7e96ec5f76580", "f7989c4b72780d34311d7963", "1fbbc1abe6f67dd93aa2bfb5", "a88340d8a7e29e7f234bf2aa", "3f42f53f9b7578f8ad1d40ac", "97ca9c20b02b2c50011171dc", "f487bf8fcddf74ccc0e6e711", "50f22ff6634a69b95f3edf57", "72d822fb36ac27ce31843e5a", "a90da0377f2834edbb011e33", "f35ffa163e680abcf8d7f429", "ce3af2fb9a838e83329b0ab9", "8cfccc6b3744224e39bb24c5", "4c664c993944bec38c4e5c9b", "3a86da6a3ed681ae3c62d2bf", "177e79ae5a85ade7b79ec5bd", "21fc5141085552d4daaabb4e", "a513af079deef183498899a4", "d9ff159b83ab081e7c5c26f7", "3483d526063f7e323027ec0e", "e64eda6ca5dd26aa21041064", "e116c0146888c30a7bae5164", "88600b135ae243dfc3297994", "cded66abe251e5966dad74b2", "ef4798e8b23b5ec5a1a0c0d8", "71c7480d1c36d69ea8cd289f", "60abab98d77dd22ef0ede67b", "3bc0e775879d31f4f39b5cb0", "0db9d2ccf1f9d1f43ae13be7", "704ef8d581d7535304ea7496", "30c2f73ec3e4c92bc02e9707", "5ee3a4ce7912cefaadd3081e", "8f2411bbb72f384837edc577"]);
-const unlocked=()=>{try{return UH.has(localStorage.getItem(UK)||'')}catch(e){return false}};
+function ckGet(){const m=document.cookie.match(/(?:^|; )pbu=([0-9a-f]{24})/);return m?m[1]:''}
+function saveUnlock(h){try{localStorage.setItem(UK,h)}catch(e){}try{document.cookie='pbu='+h+'; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+const unlocked=()=>{let h='';try{h=localStorage.getItem(UK)||''}catch(e){}if(UH.has(h))return true;const c=ckGet();if(UH.has(c)){saveUnlock(c);return true}return false};
 async function hcode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 if(BUY_URL)$('uBuy').href=BUY_URL;
 $('uClose').addEventListener('click',()=>$('ud').close());
 async function tryCode(){const c=$('ucode').value.trim().toUpperCase().replace(/\s+/g,'');if(!c){$('umsg').textContent='Enter your code.';return}
  let h='';try{h=await hcode(c)}catch(e){$('umsg').textContent='This browser could not check the code. Try Safari or Chrome.';return}
- if(UH.has(h)){try{localStorage.setItem(UK,h)}catch(e){}$('umsg').textContent='Unlocked! Tap Start workout.';setTimeout(()=>$('ud').close(),900)}
+ if(UH.has(h)){saveUnlock(h);$('umsg').textContent='Unlocked! Tap Start workout.';setTimeout(()=>$('ud').close(),900)}
  else $('umsg').textContent='That code did not work. Check it, or DM @programmed4speed.'}
 $('uGo').addEventListener('click',tryCode);
-(async()=>{try{const q=new URLSearchParams(location.search).get('pass');if(!q)return;const h=await hcode(q);if(UH.has(h)){localStorage.setItem(UK,h);history.replaceState(null,'',location.pathname);$('sub').textContent='Unlocked. Thanks for buying! Set up your workout and hit Start.'}}catch(e){}})();$('ucode').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
+(async()=>{try{const q=new URLSearchParams(location.search).get('pass');if(!q)return;const h=await hcode(q);if(UH.has(h)){saveUnlock(h);history.replaceState(null,'',location.pathname);$('sub').textContent='Unlocked for good. Thanks for buying! Set up your workout and hit Start.'}}catch(e){}})();$('ucode').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
 
 $('pauseBtn').addEventListener('click',pause);
 $('stopBtn').addEventListener('click',()=>stop(false));
