@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4S Pace Beeper | Programmed4Speed</title>
+<meta name="description" content="Free track and field pace beeper from Programmed4Speed. Build an interval workout, hear a beep at every mark, and hold your target pace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's tool, direct and loud enough to read mid-workout.
+   IDEA: the track itself, a red rubber lane with white lines and a stadium scoreboard clock.
+   PICTURE: the run panel is a red lane: big white digits and a runner dot moving past the marks.
+   COLOUR and TYPE: track red #c23b22, white lines, warm off-white ground; Barlow Condensed digits, Barlow body.
+   LAYOUT: run panel left (the picture), workout builder right, calculator band below; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe9,#141210);--ink:light-dark(#1b1715,#f2ece6);--mut:light-dark(#6b625b,#a69c94);--panel:light-dark(#fff,#1e1b19);--line:light-dark(#ddd3c9,#36312d);--red:#c23b22;--red2:light-dark(#a3301b,#8f2915);--hi:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:0}
+header h1{font-size:clamp(34px,5vw,48px)}
+header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
+.p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
+.p4s:hover{text-decoration:underline}
+.foot{text-align:center;color:var(--mut);font-size:15px}.foot a{color:var(--red);font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.run{background:var(--red);color:#fff;border-radius:18px;padding:clamp(18px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 -60px 80px -40px rgba(0,0,0,.25)}
+.run::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px);pointer-events:none}
+.phase{font-family:"Barlow Condensed";font-weight:600;font-size:22px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+.phase .tag{background:rgba(0,0,0,.22);border-radius:999px;padding:2px 14px}
+.clock{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(96px,19vw,190px);line-height:.95;margin:10px 0 2px;font-variant-numeric:tabular-nums;position:relative;white-space:nowrap}
+.sub{font-size:18px;opacity:.92;position:relative;min-height:1.6em}
+.trk{position:relative;margin:16px -4px 0}
+.trk svg{display:block;width:100%;height:auto;overflow:visible}
+.trk text{font-family:"Barlow Condensed",sans-serif;font-weight:600;fill:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:6px;position:relative}
+.legend i{display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--hi);vertical-align:middle;margin-right:6px}
+.legend i.s{width:5px;height:14px}
+.prog{height:6px;background:rgba(0,0,0,.25);border-radius:6px;margin-top:18px;overflow:hidden;position:relative}
+.prog i{display:block;height:100%;width:0;background:#fff}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative}
+.btn{min-height:52px;padding:0 22px;border-radius:12px;border:0;cursor:pointer;font-family:"Barlow Condensed";font-weight:700;font-size:22px;letter-spacing:.02em}
+.go{background:#fff;color:var(--red);flex:1 1 160px}
+.ghost{background:rgba(0,0,0,.22);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:14px;opacity:.85;margin:14px 0 0;position:relative}
+</style>
+<header class="band"><div class="wrap">
+  <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
+  <h1>P4S Pace Beeper</h1>
+  <p>Build your workout, hit start, and run to the beeps. A countdown starts the first rep, rest runs on its own, and the next rep starts right after.</p>
+</div></header>
+
+<section class="band"><div class="wrap main">
+  <div class="run" aria-live="polite">
+    <div class="phase"><span id="phase">Ready</span><span class="tag" id="repTag">4 × 200 m</span></div>
+    <div class="clock" id="clock">26.0</div>
+    <div class="sub" id="sub">Beep every 6.50 s</div>
+    <div class="trk"><svg id="trk" viewBox="-104 -62 208 124" role="img" aria-label="Track showing where the rep starts, each beep mark, and the finish"></svg></div>
+    <div class="legend"><span><i></i>Your rep</span><span><i class="s"></i>Start</span><span>White ticks are the beep marks</span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="ctrl">
+      <button class="btn go" id="startBtn">Start workout</button>
+      <button class="btn ghost" id="pauseBtn" disabled>Pause</button>
+      <button class="btn ghost" id="skipBtn" disabled>Skip rest</button>
+      <button class="btn ghost" id="stopBtn" disabled>Stop</button>
+    </div>
+    <p class="note">Rest starts when the target time runs out. In normal mode keep the screen on. Want to lock your phone? Turn on lock-screen mode and test it once before a real session. Bluetooth earbuds lag a little, so set the audio delay below.</p>
+    <audio id="aud" preload="auto" playsinline></audio>
+  </div>
+
+<style>
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.setup h2{font-size:28px;margin-bottom:12px}
+fieldset{border:0;margin:0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label input,label select{display:block;width:100%;margin-top:4px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;font-size:15px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+.chip:hover{border-color:var(--red)}
+.sum{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.row2{display:flex;gap:10px;align-items:end;margin-top:12px}
+.row2 label{flex:1}
+.test{min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--red);background:transparent;color:var(--red);font-weight:600;cursor:pointer}
+:root[data-theme=dark] .test,:root:not([data-theme=light]) .test{color:light-dark(var(--red),#ff8a70);border-color:light-dark(var(--red),#ff8a70)}
+</style>
+  <div class="setup">
+    <h2>Workout</h2>
+    <div class="presets" id="presets"></div>
+    <fieldset id="fs">
+      <div class="grid">
+        <label>Reps<input id="reps" type="number" inputmode="numeric" min="1" max="30" value="4"></label>
+        <label>Distance (m)<input id="dist" type="number" inputmode="numeric" min="10" max="5000" value="200"></label>
+        <label>Target time<input id="time" type="text" inputmode="decimal" value="26" placeholder="26 or 1:05.0"></label>
+        <label>Beep every (m)<input id="every" type="number" inputmode="numeric" min="5" max="1000" value="50"></label>
+        <label>Rest<input id="rest" type="text" inputmode="decimal" value="5:00" placeholder="5:00"></label>
+        <label>Countdown<select id="count"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
+      </div>
+      <div class="row2">
+        <label>Sound<select id="sound"><option value="beep">Classic beep</option><option value="chime">Chime</option><option value="whistle">Whistle</option><option value="blip">Blip</option><option value="wood">Wood block</option><option value="chirp">Double chirp</option></select></label>
+        <button class="test" id="testBtn" type="button">Test</button>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <label>Volume<input id="vol" type="range" min="0" max="100" value="90" style="padding:0"></label>
+        <label>Audio delay (ms)<input id="offset" type="number" inputmode="numeric" min="0" max="600" step="10" value="0"></label>
+      </div>
+      <label class="chk"><input id="ticks" type="checkbox" checked> Soft ticks just before each beep</label>
+      <label class="chk"><input id="rise" type="checkbox" checked> Beeps rise in pitch through the rep</label>
+      <label class="chk"><input id="bg" type="checkbox"> Lock-screen mode: plays the whole workout as one audio track, like a song, so it can keep going with the screen off</label>
+    </fieldset>
+    <p class="sum" id="sum"></p>
+  </div>
+</div></section>
+
+<style>
+.grp h2{font-size:clamp(30px,4vw,42px)}
+.grp .lead{color:var(--mut);margin:6px 0 18px;max-width:66ch}
+.gform{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+@media(max-width:820px){.gform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gcode{display:flex;gap:8px;align-items:end}.gcode label{flex:1}
+.gbtn{min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.gbtn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.gbtn:disabled{opacity:.45;cursor:default}
+.gstat{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.gstat b{color:var(--ink)}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--red);color:#fff;border-radius:14px;padding:16px;position:relative}
+.card.gone{opacity:.75}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .nm{font-weight:600;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .bd{font-size:12px;font-weight:600;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.card .ck{font:700 56px/1 "Barlow Condensed",sans-serif;margin:8px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .ph{font-size:15px;opacity:.95}
+.card svg{display:block;width:100%;height:auto;margin-top:8px}
+.card .pg{height:5px;background:rgba(0,0,0,.25);border-radius:5px;margin-top:10px;overflow:hidden}.card .pg i{display:block;height:100%;background:#fff}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+.watch{margin-top:12px;font-size:15px;color:var(--mut)}
+</style>
+<section class="band grp" id="group"><div class="wrap">
+  <h2>Group tracking</h2>
+  <p class="lead">Runners and coaches join the same group code. A coach can watch every runner's rep, rest and spot on the track live. Everyone needs this page shared with them and open.</p>
+  <div class="gform">
+    <label>Your name<input id="gname" type="text" maxlength="40" placeholder="Your name" autocomplete="nickname"></label>
+    <div class="gcode"><label>Group code<input id="gcode" type="text" maxlength="40" placeholder="track-4k9z" autocapitalize="off" spellcheck="false"></label><button class="gbtn alt" id="gnew" type="button">New</button></div>
+    <label>I'm<select id="grole"><option value="run">Running</option><option value="watch">Watching (coach)</option></select></label>
+    <button class="gbtn" id="gjoin" type="button" disabled>Join group</button>
+  </div>
+  <p class="gstat" id="gstat">Connecting to groups…</p>
+  <div class="glist" id="glist"></div>
+  <p class="watch" id="gwatch"></p>
+</div></section>
+
+<style>
+.calc{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc h2{font-size:clamp(30px,4vw,42px)}
+.calc .lead{color:var(--mut);margin:6px 0 18px;max-width:64ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cin{display:grid;gap:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:right;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.big{font-family:"Barlow Condensed";font-weight:700;font-size:26px}
+tr.top td{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.use{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.fine{font-size:14px;color:var(--mut);margin:12px 0 0}
+</style>
+<section class="band calc"><div class="wrap">
+  <h2>Goal time calculator</h2>
+  <p class="lead">Enter a race goal and the distance you're training at. Pick an effort and send it straight to the workout.</p>
+  <div class="cgrid">
+    <div class="cin">
+      <label>Race<select id="race"><option value="60">60 m</option><option value="100">100 m</option><option value="150">150 m</option><option value="200" selected>200 m</option><option value="300">300 m</option><option value="400">400 m</option><option value="600">600 m</option><option value="800">800 m</option><option value="1500">1500 m</option><option value="1600">1600 m</option></select></label>
+      <label>Goal time<input id="goal" type="text" inputmode="decimal" value="22.50" placeholder="22.50 or 1:52.0"></label>
+      <label>Rep distance (m)<input id="repd" type="number" inputmode="numeric" min="10" max="5000" value="200"></label>
+    </div>
+    <div class="scroll">
+      <table><thead><tr><th>Effort</th><th>Rep time</th><th>Per 100 m</th><th>Beep / 50 m</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
+      <p class="fine">Rough guide: it scales your goal pace evenly by distance and effort. Real race splits aren't even, so a 200 inside a 400 race runs faster than this suggests. Adjust to how your coach programs it.</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='pacebeeper.v1';
+const ids=['reps','dist','time','every','rest','count','sound','vol','offset','ticks','rise','bg','race','goal','repd','gname','gcode','grole'];
+const presets=[
+ {n:'4×200 @ 26, 5:00',v:{reps:4,dist:200,time:'26',every:50,rest:'5:00'}},
+ {n:'6×150 @ 18.5, 3:00',v:{reps:6,dist:150,time:'18.5',every:50,rest:'3:00'}},
+ {n:'3×300 @ 40, 8:00',v:{reps:3,dist:300,time:'40',every:50,rest:'8:00'}},
+ {n:'8×100 @ 13, 2:00',v:{reps:8,dist:100,time:'13',every:25,rest:'2:00'}},
+ {n:'2×400 @ 58, 10:00',v:{reps:2,dist:400,time:'58',every:100,rest:'10:00'}}
+];
+function parseT(s){s=String(s).trim();if(!s)return NaN;const p=s.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)}
+function fmt(s){if(!isFinite(s))return '–';if(s<60)return s.toFixed(1);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
+function fmt2(s){if(!isFinite(s))return '–';if(s<60)return s.toFixed(2);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(2)}
+function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+function save(){try{const o={};ids.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;ids.forEach(i=>{if(o[i]===undefined)return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i]})}catch(e){}}
+
+function read(){
+ const w={reps:Math.max(1,Math.round(+$('reps').value||1)),dist:Math.max(1,+$('dist').value||200),time:parseT($('time').value),every:Math.max(1,+$('every').value||50),
+  rest:parseT($('rest').value),count:+$('count').value,sound:$('sound').value,offset:Math.max(0,+$('offset').value||0),ticks:$('ticks').checked,rise:$('rise').checked};
+ if(!(w.time>0))w.time=26; if(!(w.rest>=0))w.rest=0; if(w.every>w.dist)w.every=w.dist; return w;
+}
+
+/* ---------- audio ---------- */
+let ctx=null,master=null;
+function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;ctx=new C()}if(!master){master=ctx.createGain();master.connect(ctx.destination)}master.gain.value=(+$('vol').value/100);return ctx}
+function tone(at,f,type,dur,g,f2){const o=ctx.createOscillator(),v=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+dur);
+ v.gain.setValueAtTime(0.0001,at);v.gain.exponentialRampToValueAtTime(g,at+0.006);v.gain.exponentialRampToValueAtTime(0.0001,at+dur);o.connect(v);v.connect(master);o.start(at);o.stop(at+dur+0.03)}
+function snd(name,at,p){p=p||1;
+ if(name==='beep')tone(at,880*p,'square',0.14,0.32);
+ else if(name==='chime'){tone(at,1320*p,'sine',0.55,0.6);tone(at,1980*p,'sine',0.35,0.22)}
+ else if(name==='whistle'){tone(at,2300*p,'sine',0.26,0.45);tone(at,2440*p,'sine',0.26,0.3)}
+ else if(name==='blip')tone(at,1700*p,'triangle',0.1,0.6,950*p);
+ else if(name==='wood'){tone(at,720*p,'sine',0.06,0.9);tone(at,1450*p,'triangle',0.03,0.35)}
+ else if(name==='chirp'){tone(at,2000*p,'square',0.05,0.22);tone(at+0.08,2000*p,'square',0.05,0.22)}
+}
+function play(e,at){const s=$('sound').value;
+ if(e.t==='mark')snd(s,at,e.p);
+ else if(e.t==='tick')tone(at,1900,'sine',0.025,0.1);
+ else if(e.t==='cd')snd(s,at,0.75);
+ else if(e.t==='go')tone(at,1320,'square',0.5,0.35);
+ else if(e.t==='fin'){snd(s,at,1.5);snd(s,at+0.13,1.5);snd(s,at+0.26,1.5)}
+ else if(e.t==='warn'){tone(at,1000,'sine',0.08,0.25);tone(at+0.14,1000,'sine',0.08,0.25)}
+}
+
+/* ---------- plan ---------- */
+function build(w){
+ const seg=[],ev=[];let t=0;const off=w.offset/1000;
+ const add=(at,o)=>ev.push(Object.assign({at:at-off},o));
+ if(w.count>0){seg.push({k:'count',s:0,d:w.count});for(let c=3;c>=1;c--)if(w.count-c>=0)add(w.count-c,{t:'cd'});t=w.count}
+ add(t,{t:'go'});
+ const n=Math.ceil(w.dist/w.every-1e-9);
+ for(let i=1;i<=w.reps;i++){
+  seg.push({k:'rep',i,s:t,d:w.time});
+  for(let k=1;k<=n;k++){const m=Math.min(k*w.every,w.dist),at=t+w.time*m/w.dist;
+   if(w.ticks)[0.75,0.5,0.25].forEach(x=>{if(at-x>t+0.3)add(at-x,{t:'tick'})});
+   add(at,m>=w.dist?{t:'fin'}:{t:'mark',p:w.rise?1+0.07*(k-1):1})}
+  t+=w.time;
+  if(i<w.reps){
+   seg.push({k:'rest',i,s:t,d:w.rest});
+   if(w.rest>=15)add(t+w.rest-10,{t:'warn'});
+   if(w.rest>=4)for(let c=3;c>=1;c--)add(t+w.rest-c,{t:'cd'});
+   t+=w.rest;add(t,{t:'go'});
+  }
+ }
+ seg.push({k:'done',s:t,d:Infinity});
+ ev.sort((a,b)=>a.at-b.at);
+ return {seg,ev,total:t,w,n};
+}
+
+/* ---------- track (400 m, lane 1, runners go counterclockwise, finish at end of home straight) ---------- */
+const S=84.39,C=115.61,R=C/Math.PI,LW=9.76,OFF=2.4;
+let curD=200;
+function pt(p,o){p=((p%400)+400)%400;const r=R+o;
+ if(p<C){const a=Math.PI/2-Math.PI*p/C;return [S/2+r*Math.cos(a),r*Math.sin(a)]}
+ p-=C;if(p<S)return [S/2-p,-r];
+ p-=S;if(p<C){const a=-Math.PI/2-Math.PI*p/C;return [-S/2+r*Math.cos(a),r*Math.sin(a)]}
+ p-=C;return [-S/2+p,r];}
+function oval(o){const r=R+o;return 'M'+(-S/2)+' '+r+'L'+(S/2)+' '+r+'A'+r+' '+r+' 0 0 0 '+(S/2)+' '+(-r)+'L'+(-S/2)+' '+(-r)+'A'+r+' '+r+' 0 0 0 '+(-S/2)+' '+r+'Z'}
+const f1=n=>n.toFixed(2);
+function drawTrack(w){
+ const D=w.dist;curD=D;const at=(u,o)=>pt(u-D,o);
+ let h='<path d="'+oval(LW/2)+'" fill="none" stroke="#962a16" stroke-width="'+LW+'"/>';
+ for(let l=1;l<8;l++)h+='<path d="'+oval(l*LW/8)+'" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".22"/>';
+ h+='<path d="'+oval(0)+'" fill="#3d8a47" stroke="#fff" stroke-width=".5"/><path d="'+oval(LW)+'" fill="none" stroke="#fff" stroke-width=".5"/>';
+ h+='<path d="'+oval(-7)+'" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".35"/>';
+ let d='';for(let u=0;u<=D;u+=Math.min(2,D/50)){const q=at(u,OFF);d+=(d?'L':'M')+f1(q[0])+' '+f1(q[1])}const e=at(D,OFF);d+='L'+f1(e[0])+' '+f1(e[1]);
+ h+='<path d="'+d+'" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>';
+ const tick=(u,col,sw)=>{const a=at(u,0),b=at(u,LW);return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+col+'" stroke-width="'+sw+'"/>'};
+ const lab=(u,t)=>{const p=at(u,LW+6);return '<text x="'+f1(p[0])+'" y="'+f1(p[1])+'" font-size="6.5" text-anchor="middle" dominant-baseline="middle">'+t+'</text>'};
+ const n=Math.ceil(D/w.every-1e-9),step=Math.max(1,Math.ceil(n/8)),loop=D%400===0;
+ const fin=pt(0,0),fin2=pt(0,LW);h+='<line x1="'+f1(fin[0])+'" y1="'+f1(fin[1])+'" x2="'+f1(fin2[0])+'" y2="'+f1(fin2[1])+'" stroke="#fff" stroke-width="1.6" stroke-dasharray="1 1"/>';
+ const used=[],pos=u=>(((u-D)%400)+400)%400,free=u=>used.every(q=>{const g=Math.abs(q-pos(u));return Math.min(g,400-g)>=24});
+ const take=(u,t)=>{used.push(pos(u));h+=lab(u,t)};
+ const sp=pos(0),near=Math.min(sp,400-sp)<24;
+ take(0,loop||near?(loop?'Start / finish':'Start + finish'):'Start');if(!loop&&!near)take(D,'Finish');
+ for(let k=1;k<n;k++){const m=k*w.every;if(m%400===0&&loop)continue;h+=tick(m,'#fff','.9');if(k%step===0&&free(m))take(m,m)}
+ h+=tick(0,'#ffd84a','1.6');
+ h+='<text x="0" y="-3" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="middle">'+D+' m</text>';
+ h+='<text id="trkSub" x="0" y="13" font-size="7.5" text-anchor="middle" dominant-baseline="middle" opacity=".9">'+w.reps+' reps at '+fmt(w.time)+'</text>';
+ const s=at(0,OFF);h+='<circle id="runner" cx="'+f1(s[0])+'" cy="'+f1(s[1])+'" r="3.6" fill="#fff" stroke="#1b1715" stroke-width="1.5"/>';
+ $('trk').innerHTML=h;
+}
+function setRunner(f){const q=pt(f*curD-curD,OFF),c=$('runner');if(c){c.setAttribute('cx',f1(q[0]));c.setAttribute('cy',f1(q[1]))}}
+function setSub(t){const e=$('trkSub');if(e)e.textContent=t}
+
+/* ---------- state ---------- */
+let plan=null,t0=0,idx=0,running=false,paused=false,timer=null,raf=0,lock=null,mode='live',aurl=null,doneFlag=false;
+const aud=$('aud'),SR=16000,LEAD=0.5;
+function makeWav(d,sr){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}return new Blob([b],{type:'audio/wav'})}
+const SILENT=URL.createObjectURL(makeWav(new Float32Array(1600),8000));
+async function render(p){
+ const off=new OfflineAudioContext(1,Math.ceil((p.total+LEAD+2)*SR),SR),sc=ctx,sm=master;
+ ctx=off;master=off.createGain();master.gain.value=+$('vol').value/100;master.connect(off.destination);
+ try{p.ev.forEach(e=>play(e,Math.max(0,e.at+LEAD)))}finally{ctx=sc;master=sm}
+ const buf=await off.startRendering();return URL.createObjectURL(makeWav(buf.getChannelData(0),SR));
+}
+function getNow(){return mode==='track'?aud.currentTime-LEAD:ctx.currentTime-t0}
+function freeAudio(){try{aud.pause()}catch(e){}if(aurl){URL.revokeObjectURL(aurl);aurl=null}aud.removeAttribute('src');try{aud.load()}catch(e){}}
+function idle(){
+ const w=read(),p=build(w),gap=w.time*w.every/w.dist;
+ $('phase').textContent='Ready';$('repTag').textContent=w.reps+' × '+w.dist+' m';
+ $('clock').textContent=fmt(w.time);$('sub').textContent='Beep every '+gap.toFixed(2)+' s';
+ $('sum').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' with '+mmss(w.rest)+' rest. Beep every '+w.every+' m ('+gap.toFixed(2)+' s), '+p.n+' beeps per rep. About '+mmss(p.total)+' total including the countdown.';
+ drawTrack(w);$('prog').style.width='0';
+}
+function ui(){
+ $('startBtn').textContent=running?(paused?'Resume':'Running'):'Start workout';
+ $('startBtn').disabled=running&&!paused;$('pauseBtn').disabled=!running||paused;$('stopBtn').disabled=!running;$('fs').disabled=running;
+}
+async function wake(){try{if(navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}}
+function sched(){
+ if(!running||paused)return;const now=ctx.currentTime-t0;
+ while(idx<plan.ev.length&&plan.ev[idx].at<now+0.2){const e=plan.ev[idx++];if(e.at>=now-0.03)play(e,t0+e.at)}
+}
+function frame(){
+ if(!running)return;const now=getNow(),w=plan.w;
+ const s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d)||plan.seg[0];
+ if(s.k==='count'){$('phase').textContent='Get ready';$('clock').textContent=Math.max(1,Math.ceil(s.s+s.d-now));$('sub').textContent='Rep 1 of '+w.reps+': '+w.dist+' m in '+fmt(w.time);setRunner(0);setSub('Rep 1 of '+w.reps)}
+ else if(s.k==='rep'){const e=now-s.s,m=Math.min(w.dist,(Math.floor(e/(w.time*w.every/w.dist))+1)*w.every);
+  $('phase').textContent='Rep '+s.i+' of '+w.reps;$('clock').textContent=fmt(Math.max(0,e));$('sub').textContent='Target '+fmt(w.time)+'. Next mark '+m+' m';setRunner(Math.min(1,e/w.time));setSub('Rep '+s.i+' of '+w.reps)}
+ else if(s.k==='rest'){$('phase').textContent='Rest';$('clock').textContent=mmss(s.s+s.d-now);$('sub').textContent='Next: rep '+(s.i+1)+' of '+w.reps+'. Walk back to the start';setRunner(0);setSub('Rest, then rep '+(s.i+1))}
+ else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';doneFlag=true;stop(true);return}
+ $('prog').style.width=Math.min(100,now/plan.total*100)+'%';
+ raf=requestAnimationFrame(frame);
+}
+async function start(){
+ ac();try{await ctx.resume()}catch(e){}
+ if(running&&paused){paused=false;if(mode==='track'){try{await aud.play()}catch(e){}}ui();raf=requestAnimationFrame(frame);pushP();return}
+ save();plan=build(read());drawTrack(plan.w);
+ if($('bg').checked){
+  mode='track';aud.src=SILENT;aud.play().catch(()=>{});
+  $('startBtn').disabled=true;$('startBtn').textContent='Preparing audio…';$('fs').disabled=true;
+  try{aurl=await render(plan);aud.src=aurl;aud.currentTime=0;await aud.play()}
+  catch(e){freeAudio();mode='live';$('fs').disabled=false;ui();$('sub').textContent='Lock-screen mode could not start on this browser. Turn it off and use normal mode.';return}
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:'Pace beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}
+ }else{mode='live';t0=ctx.currentTime+0.15;idx=0;timer=setInterval(sched,25)}
+ running=true;paused=false;doneFlag=false;if(mode==='live')sched();wake();ui();raf=requestAnimationFrame(frame);pushP();
+}
+function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP()}
+function silence(){if(master){master.disconnect();master=null}ac()}
+function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}try{lock&&lock.release()}catch(e){}lock=null;try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP()}
+function skip(){
+ if(!running||paused)return;const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);
+ if(!s||s.k!=='rest'||s.s+s.d-now<=5)return;const jump=(s.s+s.d-5)-now;
+ if(mode==='track'){aud.currentTime=aud.currentTime+jump;setTimeout(pushP,100);return}
+ silence();t0-=jump;const n2=ctx.currentTime-t0;idx=plan.ev.findIndex(e=>e.at>=n2);if(idx<0)idx=plan.ev.length;pushP();
+}
+setInterval(()=>{if(running&&!paused){const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);$('skipBtn').disabled=!(s&&s.k==='rest'&&s.s+s.d-now>5)}else $('skipBtn').disabled=true},250);
+
+$('startBtn').addEventListener('click',start);
+$('pauseBtn').addEventListener('click',pause);
+$('stopBtn').addEventListener('click',()=>stop(false));
+$('skipBtn').addEventListener('click',skip);
+$('testBtn').addEventListener('click',async()=>{ac();try{await ctx.resume()}catch(e){}const t=ctx.currentTime+0.05,r=$('rise').checked;[0,1,2].forEach(k=>snd($('sound').value,t+k*0.5,r?1+0.07*k:1));play({t:'fin'},t+1.5)});
+$('vol').addEventListener('input',()=>{if(master)master.gain.value=+$('vol').value/100;save()});
+['reps','dist','time','every','rest','count','sound','offset','ticks','rise','bg'].forEach(i=>$(i).addEventListener('input',()=>{if(!running){idle();save()}}));
+
+$('presets').innerHTML=presets.map((p,i)=>'<button class="chip" type="button" data-i="'+i+'">'+p.n+'</button>').join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const v=presets[+b.dataset.i].v;Object.keys(v).forEach(k=>$(k).value=v[k]);idle();save()});
+
+/* ---------- calculator ---------- */
+const pcts=[100,97,95,92,90,87,85,80,75];
+function calc(){
+ const race=+$('race').value,goal=parseT($('goal').value),rd=Math.max(1,+$('repd').value||race);
+ if(!(goal>0)){$('tbody').innerHTML='<tr><td colspan="5">Enter a goal time like 22.50 or 1:52.0</td></tr>';return}
+ $('tbody').innerHTML=pcts.map(p=>{const t=goal*(rd/race)/(p/100);return '<tr class="'+(p===100?'top':'')+'"><td>'+p+'%</td><td class="big">'+fmt2(t)+'</td><td>'+fmt2(t/rd*100)+'</td><td>'+(t/rd*50).toFixed(2)+' s</td><td><button class="use" type="button" data-t="'+t.toFixed(2)+'" data-d="'+rd+'">Use</button></td></tr>'}).join('');
+}
+$('tbody').addEventListener('click',e=>{const b=e.target.closest('.use');if(!b||running)return;$('dist').value=b.dataset.d;$('time').value=(+b.dataset.t)<60?b.dataset.t:fmt2(+b.dataset.t);
+ if(+$('every').value>+b.dataset.d)$('every').value=Math.min(50,+b.dataset.d);idle();save();window.scrollTo({top:0,behavior:'smooth'})});
+['race','goal','repd'].forEach(i=>$(i).addEventListener('input',()=>{calc();save()}));
+$('race').addEventListener('change',()=>{if(+$('repd').value>+$('race').value)$('repd').value=$('race').value;calc()});
+
+/* ---------- group tracking (live room) ---------- */
+let room=null,grp=null,gRole='run';const runners=new Map(),watchers=new Map(),pcache=new Map();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,lo,hi,d)=>{v=Number(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+function cleanW(w){w=w||{};const dist=num(w.dist,10,5000,200);return {reps:Math.round(num(w.reps,1,30,1)),dist,time:num(w.time,1,3600,26),every:num(w.every,1,dist,dist),rest:num(w.rest,0,3600,0),count:num(w.count,0,60,0),offset:0,ticks:false,rise:false}}
+function pick(w){return {reps:w.reps,dist:w.dist,time:w.time,every:w.every,rest:w.rest,count:w.count}}
+function pushP(){
+ if(!grp)return;const p={nm:($('gname').value.trim()||(gRole==='run'?'Runner':'Coach')).slice(0,40),role:gRole,st:null};
+ if(gRole==='run'){const w=running?plan.w:read();p.st={w:pick(w),t:running?Math.round(getNow()*100)/100:0,run:running,paused:paused,done:!running&&doneFlag,at:Date.now()}}
+ grp.presence(p).catch(()=>{});
+}
+function onPeers(ch){
+ for(const p of ch.peers){const pr=p.presence||{},nm=typeof pr.nm==='string'?pr.nm.slice(0,40):'Someone',me=p.isMe&&p.sameTab;
+  if(pr.role==='run'&&pr.st&&typeof pr.st==='object'){runners.set(p.peer,{nm,me,st:pr.st,rx:p.updatedAt||Date.now(),gone:false});watchers.delete(p.peer)}
+  else if(pr.role==='watch'){watchers.set(p.peer,{nm,me});runners.delete(p.peer)}}
+ for(const p of ch.left){watchers.delete(p.peer);const r=runners.get(p.peer);if(r){if(r.st.run&&!r.st.paused)r.gone=true;else runners.delete(p.peer)}}
+ renderGroup();
+}
+function getPlan(w){const k=JSON.stringify(w);let p=pcache.get(k);if(!p){p=build(w);pcache.set(k,p);if(pcache.size>40)pcache.delete(pcache.keys().next().value)}return p}
+function miniTrack(w,f){
+ const D=w.dist,at=u=>pt(u-D,OFF);let d='';for(let u=0;u<=D;u+=Math.max(2,D/60)){const q=at(u);d+=(d?'L':'M')+f1(q[0])+' '+f1(q[1])}const e=at(D);d+='L'+f1(e[0])+' '+f1(e[1]);
+ const r=at(f*D),s=at(0),s2=pt(-D,LW);
+ return '<svg viewBox="-92 -52 184 104" aria-hidden="true"><path d="'+oval(LW/2)+'" fill="none" stroke="#962a16" stroke-width="'+LW+'"/><path d="'+oval(0)+'" fill="#3d8a47" stroke="#fff" stroke-width=".5"/><path d="'+oval(LW)+'" fill="none" stroke="#fff" stroke-width=".5"/><path d="'+d+'" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round"/><line x1="'+f1(pt(-D,0)[0])+'" y1="'+f1(pt(-D,0)[1])+'" x2="'+f1(s2[0])+'" y2="'+f1(s2[1])+'" stroke="#ffd84a" stroke-width="1.6"/><text x="0" y="2" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Barlow Condensed,sans-serif">'+D+' m</text><circle cx="'+f1(r[0])+'" cy="'+f1(r[1])+'" r="4.2" fill="#fff" stroke="#1b1715" stroke-width="1.6"/></svg>';
+}
+function peerView(r){
+ const w=cleanW(r.st.w),pl=getPlan(w);
+ if(!r.st.run)return {w,ph:r.st.done?'Workout done':'Ready',ck:r.st.done?'Done':fmt(w.time),f:r.st.done?1:0,pg:r.st.done?1:0,bd:''};
+ const now=num(r.st.t,-60,1e5,0)+(r.st.paused?0:(Date.now()-r.rx)/1000);
+ const s=pl.seg.find(g=>now>=g.s&&now<g.s+g.d)||pl.seg[0];let o;
+ if(s.k==='count')o={ph:'Get ready for rep 1 of '+w.reps,ck:String(Math.max(1,Math.ceil(s.s+s.d-now))),f:0};
+ else if(s.k==='rep'){const e=now-s.s;o={ph:'Rep '+s.i+' of '+w.reps+' · target '+fmt(w.time),ck:fmt(Math.max(0,e)),f:Math.min(1,e/w.time)}}
+ else if(s.k==='rest')o={ph:'Rest · rep '+(s.i+1)+' of '+w.reps+' next',ck:mmss(s.s+s.d-now),f:0};
+ else o={ph:'Workout done',ck:'Done',f:1};
+ o.w=w;o.pg=Math.min(1,Math.max(0,now/pl.total));o.bd=r.st.paused?'Paused':(r.gone?'Offline, estimated':'Live');
+ if(r.gone&&now>pl.total+30)o.drop=true;return o;
+}
+function renderGroup(){
+ const L=$('glist');if(!grp){L.innerHTML='';$('gwatch').textContent='';return}
+ let h='';for(const [k,r] of runners){const v=peerView(r);if(v.drop){runners.delete(k);continue}
+  h+='<div class="card'+(r.gone?' gone':'')+'"><div class="top"><span class="nm">'+esc(r.nm)+(r.me?' (you)':'')+'</span>'+(v.bd?'<span class="bd">'+v.bd+'</span>':'')+'</div><div class="ck">'+esc(v.ck)+'</div><div class="ph">'+esc(v.ph)+' · '+v.w.reps+' × '+v.w.dist+' m</div>'+miniTrack(v.w,v.f)+'<div class="pg"><i style="width:'+(v.pg*100).toFixed(1)+'%"></i></div></div>'}
+ L.innerHTML=h||'<div class="empty">No runners yet. Runners join with this code and press Start workout.</div>';
+ const ws=[...watchers.values()];$('gwatch').textContent=ws.length?'Watching: '+ws.map(x=>x.nm+(x.me?' (you)':'')).join(', '):'';
+}
+function setStat(t){$('gstat').innerHTML=t}
+async function joinGroup(){
+ if(grp){const g=grp;grp=null;try{await g.leave()}catch(e){}runners.clear();watchers.clear();$('gjoin').textContent='Join group';['gcode','grole'].forEach(i=>$(i).disabled=false);setStat('Left the group.');renderGroup();return}
+ let code=$('gcode').value.trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'');code=code.replace(/^[^a-z0-9]+/,'').slice(0,48);
+ if(!code){code='track-'+Math.random().toString(36).slice(2,6)}$('gcode').value=code;save();
+ gRole=$('grole').value;$('gjoin').disabled=true;setStat('Joining…');
+ try{grp=await room.join(code)}catch(e){$('gjoin').disabled=false;setStat(e&&e.code==='not_permitted'?'Groups are not available for your account on this page.':'Could not join right now. Try again in a moment.');return}
+ runners.clear();watchers.clear();grp.onPeers(onPeers,()=>{setStat('Lost the group connection. Leave and join again.')});
+ pushP();$('gjoin').disabled=false;$('gjoin').textContent='Leave group';['gcode','grole'].forEach(i=>$(i).disabled=true);
+ setStat('In group <b>'+esc(code)+'</b> as '+(gRole==='run'?'a runner':'a coach')+'. Share this code with your group.');renderGroup();
+}
+$('gnew').addEventListener('click',()=>{if(grp)return;$('gcode').value='track-'+Math.random().toString(36).slice(2,6);save()});
+$('gjoin').addEventListener('click',joinGroup);
+$('gname').addEventListener('input',()=>{save();pushP()});
+['gcode','grole'].forEach(i=>$(i).addEventListener('input',save));
+setInterval(()=>{if(grp)renderGroup()},250);
+setInterval(()=>{if(grp&&gRole==='run'&&running&&!paused)pushP()},1000);
+(async()=>{try{room=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){room=null}
+ if(room){$('gjoin').disabled=false;setStat('Enter a group code, or tap New to make one.')}else{setStat('Group tracking is coming soon.');['gname','gcode','gnew','grole','gjoin'].forEach(i=>{const e=$(i);if(e)e.disabled=true})}})();
+
+load();idle();calc();ui();
+}
+</script>
+<footer class="band foot"><div class="wrap">Want a speed program built for your sport? <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed custom programs</a></div></footer>
+<script data-goatcounter="https://programmed4speed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
