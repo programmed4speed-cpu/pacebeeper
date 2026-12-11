@@ -342,8 +342,15 @@ async function render(p){
  try{p.ev.forEach(e=>play(e,Math.max(0,e.at+LEAD)))}finally{ctx=sc;master=sm}
  const buf=await off.startRendering();return URL.createObjectURL(makeWav(buf.getChannelData(0),SR));
 }
-function getNow(){return mode==='track'?aud.currentTime-LEAD:ctx.currentTime-t0}
-function freeAudio(){try{aud.pause()}catch(e){}if(aurl){URL.revokeObjectURL(aurl);aurl=null}aud.removeAttribute('src');try{aud.load()}catch(e){}}
+let ancT=0,ancP=0,lastCT=-1;
+function trackNow(){const ct=aud.currentTime,p=performance.now();
+ if(aud.paused||aud.seeking){ancT=ct;ancP=p;lastCT=ct;return ct}
+ if(ct!==lastCT){const pred=ancT+(p-ancP)/1000;
+  if(lastCT<0||Math.abs(ct-pred)>0.25){ancT=ct;ancP=p}else{ancT=pred+(ct-pred)*0.15;ancP=p}
+  lastCT=ct}
+ return ancT+(p-ancP)/1000}
+function getNow(){return mode==='track'?trackNow()-LEAD:ctx.currentTime-t0}
+function freeAudio(){lastCT=-1;try{aud.pause()}catch(e){}if(aurl){URL.revokeObjectURL(aurl);aurl=null}aud.removeAttribute('src');try{aud.load()}catch(e){}}
 function idle(){
  const w=read(),p=build(w),gap=w.time*w.every/w.dist;
  $('phase').textContent='Ready';$('repTag').textContent=w.reps+' × '+w.dist+' m';
@@ -467,7 +474,8 @@ function miniTrack(w,f){
 function peerView(r){
  const w=cleanW(r.st.w),pl=getPlan(w);
  if(!r.st.run)return {w,ph:r.st.done?'Workout done':'Ready',ck:r.st.done?'Done':fmt(w.time),f:r.st.done?1:0,pg:r.st.done?1:0,bd:''};
- const now=num(r.st.t,-60,1e5,0)+(r.st.paused?0:(Date.now()-r.rx)/1000);
+ const at=Number(r.st.at),base=(isFinite(at)&&Math.abs(Date.now()-at)<15000)?at:r.rx;
+ const now=num(r.st.t,-60,1e5,0)+(r.st.paused?0:Math.max(0,Date.now()-base)/1000);
  const s=pl.seg.find(g=>now>=g.s&&now<g.s+g.d)||pl.seg[0];let o;
  if(s.k==='count')o={ph:'Get ready for rep 1 of '+w.reps,ck:String(Math.max(1,Math.ceil(s.s+s.d-now))),f:0};
  else if(s.k==='rep'){const e=now-s.s;o={ph:'Rep '+s.i+' of '+w.reps+' · target '+fmt(w.time),ck:fmt(Math.max(0,e)),f:Math.min(1,e/w.time)}}
@@ -476,12 +484,26 @@ function peerView(r){
  o.w=w;o.pg=Math.min(1,Math.max(0,now/pl.total));o.bd=r.st.paused?'Paused':(r.gone?'Offline, estimated':'Live');
  if(r.gone&&now>pl.total+30)o.drop=true;return o;
 }
+const cardEls=new Map();let emptyEl=null,lastWatch='';
+function setTxt(c,k,v){if(c.last[k]!==v){c.last[k]=v;c[k].textContent=v}}
 function renderGroup(){
- const L=$('glist');if(!grp){L.innerHTML='';$('gwatch').textContent='';return}
- let h='';for(const [k,r] of runners){const v=peerView(r);if(v.drop){runners.delete(k);continue}
-  h+='<div class="card'+(r.gone?' gone':'')+'"><div class="top"><span class="nm">'+esc(r.nm)+(r.me?' (you)':'')+'</span>'+(v.bd?'<span class="bd">'+v.bd+'</span>':'')+'</div><div class="ck">'+esc(v.ck)+'</div><div class="ph">'+esc(v.ph)+' · '+v.w.reps+' × '+v.w.dist+' m</div>'+miniTrack(v.w,v.f)+'<div class="pg"><i style="width:'+(v.pg*100).toFixed(1)+'%"></i></div></div>'}
- L.innerHTML=h||'<div class="empty">No runners yet. Runners join with this code and press Start workout.</div>';
- const ws=[...watchers.values()];$('gwatch').textContent=ws.length?'Watching: '+ws.map(x=>x.nm+(x.me?' (you)':'')).join(', '):'';
+ const L=$('glist');if(!grp){L.innerHTML='';cardEls.clear();emptyEl=null;lastWatch='';$('gwatch').textContent='';return}
+ const seen=new Set();
+ for(const [k,r] of runners){const v=peerView(r);if(v.drop){runners.delete(k);continue}seen.add(k);
+  const wk=JSON.stringify(pick(v.w))+'|'+r.nm+'|'+r.me;let c=cardEls.get(k);
+  if(!c||c.wk!==wk){const el=document.createElement('div');el.className='card';
+   el.innerHTML='<div class="top"><span class="nm">'+esc(r.nm)+(r.me?' (you)':'')+'</span><span class="bd"></span></div><div class="ck"></div><div class="ph"></div>'+miniTrack(v.w,0)+'<div class="pg"><i></i></div>';
+   if(c)c.el.replaceWith(el);else L.appendChild(el);
+   c={el,wk,bd:el.querySelector('.bd'),ck:el.querySelector('.ck'),ph:el.querySelector('.ph'),dot:el.querySelector('svg circle'),bar:el.querySelector('.pg i'),last:{}};cardEls.set(k,c)}
+  if(c.last.gone!==!!r.gone){c.last.gone=!!r.gone;c.el.classList.toggle('gone',!!r.gone)}
+  setTxt(c,'bd',v.bd);if(c.last.bdv!==!!v.bd){c.last.bdv=!!v.bd;c.bd.style.display=v.bd?'':'none'}
+  setTxt(c,'ck',v.ck);setTxt(c,'ph',v.ph+' · '+v.w.reps+' × '+v.w.dist+' m');
+  const D=v.w.dist,q=pt(v.f*D-D,OFF),cx=f1(q[0]),cy=f1(q[1]);if(c.last.cx!==cx||c.last.cy!==cy){c.last.cx=cx;c.last.cy=cy;c.dot.setAttribute('cx',cx);c.dot.setAttribute('cy',cy)}
+  const pw=(v.pg*100).toFixed(1)+'%';if(c.last.pw!==pw){c.last.pw=pw;c.bar.style.width=pw}}
+ for(const [k,c] of cardEls)if(!seen.has(k)){c.el.remove();cardEls.delete(k)}
+ if(!cardEls.size){if(!emptyEl){emptyEl=document.createElement('div');emptyEl.className='empty';emptyEl.textContent='No runners yet. Runners join with this code and press Start workout.';L.appendChild(emptyEl)}}
+ else if(emptyEl){emptyEl.remove();emptyEl=null}
+ const ws=[...watchers.values()],wt=ws.length?'Watching: '+ws.map(x=>x.nm+(x.me?' (you)':'')).join(', '):'';if(wt!==lastWatch){lastWatch=wt;$('gwatch').textContent=wt}
 }
 function setStat(t){$('gstat').innerHTML=t}
 async function joinGroup(){
@@ -498,7 +520,7 @@ $('gnew').addEventListener('click',()=>{if(grp)return;$('gcode').value='track-'+
 $('gjoin').addEventListener('click',joinGroup);
 $('gname').addEventListener('input',()=>{save();pushP()});
 ['gcode','grole'].forEach(i=>$(i).addEventListener('input',save));
-setInterval(()=>{if(grp)renderGroup()},250);
+(function gLoop(){if(grp&&document.visibilityState==='visible')renderGroup();requestAnimationFrame(gLoop)})();
 setInterval(()=>{if(grp&&gRole==='run'&&running&&!paused)pushP()},1000);
 room=makeRoom();$('gjoin').disabled=false;setStat('Enter a group code, or tap New to make one.');
 
@@ -591,7 +613,7 @@ if(lsOn()&&'Notification' in window&&Notification.permission==='granted')getSW()
 const RELAY='https://ntfy.sh/';
 function makeRoom(){return {join:code=>new Promise((res,rej)=>{
  const topic='p4spb-'+code;let me;try{me=sessionStorage.getItem('pb.me')}catch(e){}if(!me){me=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('pb.me',me)}catch(e){}}
- const peers=new Map();let cb=null,onErr=null,last='',lastAt=0,pend=null,opened=false,sweep=null;
+ const peers=new Map();let cb=null,onErr=null,last='',lastSt='',lastAt=0,pend=null,opened=false,sweep=null;
  const es=new EventSource(RELAY+topic+'/sse?since=10m');
  const emit=(ch,left)=>{cb&&cb({peers:ch,left})};
  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.event!=='message')return;let d;try{d=JSON.parse(m.message)}catch(x){return}
@@ -608,8 +630,9 @@ function makeRoom(){return {join:code=>new Promise((res,rej)=>{
   presence(p,force){const sig=JSON.stringify(Object.assign({},p,{st:p.st?Object.assign({},p.st,{t:0,at:0}):null}));
    const hb=(p.st&&p.st.run&&!p.st.paused)?25000:50000,now=Date.now();
    if(!force&&sig===last&&now-lastAt<hb)return Promise.resolve();
-   if(!force&&sig!==last&&now-lastAt<2500){clearTimeout(pend);pend=setTimeout(()=>api.presence(p,true),2600);return Promise.resolve()}
-   last=sig;lastAt=now;clearTimeout(pend);return send({id:me,p,ts:now})},
+   const st=JSON.stringify(p.st?Object.assign({},p.st,{t:0,at:0}):null)+p.role;
+   if(!force&&sig!==last&&st===lastSt&&now-lastAt<2500){clearTimeout(pend);pend=setTimeout(()=>api.presence(p,true),2600);return Promise.resolve()}
+   last=sig;lastSt=st;lastAt=now;clearTimeout(pend);return send({id:me,p,ts:now})},
   onPeers(f,e){cb=f;onErr=e;emit([...peers.values()],[])},
   async leave(){clearInterval(sweep);clearTimeout(pend);es.close();try{await send({id:me,left:true})}catch(e){}}
  };
