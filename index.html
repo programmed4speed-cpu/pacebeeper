@@ -134,7 +134,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
         <label>Countdown<select id="count"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
       </div>
       <div class="row2">
-        <label>Sound<select id="sound"><option value="beep">Classic beep</option><option value="chime">Chime</option><option value="whistle">Whistle</option><option value="blip">Blip</option><option value="wood">Wood block</option><option value="chirp">Double chirp</option></select></label>
+        <label>Sound<select id="sound"><optgroup label="Classic"><option value="beep">Classic beep</option><option value="chirp">Double chirp</option><option value="watch">Stopwatch</option><option value="whistle">Whistle</option><option value="gun">Starting gun</option></optgroup><optgroup label="Musical"><option value="chime">Chime</option><option value="bell">Bell</option><option value="piano">Piano</option><option value="marimba">Marimba</option><option value="wood">Wood block</option><option value="cowbell">Cowbell</option></optgroup><optgroup label="Fun"><option value="blip">Blip</option><option value="coin">Video game coin</option><option value="laser">Laser</option><option value="bubble">Bubble pop</option><option value="horn">Air horn</option><option value="clap">Clap</option><option value="thump">Deep thump (good for earbuds)</option></optgroup></select></label>
         <button class="test" id="testBtn" type="button">Test</button>
       </div>
       <div class="grid" style="margin-top:12px">
@@ -258,13 +258,28 @@ function snd(name,at,p){p=p||1;
  else if(name==='blip')tone(at,1700*p,'triangle',0.1,0.6,950*p);
  else if(name==='wood'){tone(at,720*p,'sine',0.06,0.9);tone(at,1450*p,'triangle',0.03,0.35)}
  else if(name==='chirp'){tone(at,2000*p,'square',0.05,0.22);tone(at+0.08,2000*p,'square',0.05,0.22)}
+ else if(name==='cowbell'){tone(at,540*p,'square',0.2,0.22);tone(at,800*p,'square',0.2,0.18)}
+ else if(name==='bell'){tone(at,2093*p,'sine',0.8,0.45);tone(at,5300*p,'sine',0.25,0.12);tone(at,1046*p,'sine',0.6,0.15)}
+ else if(name==='coin'){tone(at,988*p,'square',0.07,0.22);tone(at+0.07,1319*p,'square',0.28,0.22)}
+ else if(name==='laser')tone(at,1800*p,'sawtooth',0.16,0.28,260*p);
+ else if(name==='marimba'){tone(at,660*p,'sine',0.35,0.7);tone(at,2640*p,'sine',0.06,0.25)}
+ else if(name==='piano'){tone(at,523*p,'triangle',0.7,0.55);tone(at,1046*p,'sine',0.45,0.2);tone(at,1569*p,'sine',0.25,0.08)}
+ else if(name==='watch'){tone(at,4000*p,'square',0.04,0.16);tone(at+0.07,4000*p,'square',0.04,0.16)}
+ else if(name==='thump')tone(at,160*p,'sine',0.2,1.0,48);
+ else if(name==='clap'){noise(at,0.12,0.8,1200);noise(at+0.012,0.1,0.55,1500);tone(at,200,'sine',0.05,0.3)}
+ else if(name==='horn'){tone(at,440*p,'sawtooth',0.28,0.22);tone(at,554*p,'sawtooth',0.28,0.18);tone(at,659*p,'sawtooth',0.28,0.12)}
+ else if(name==='bubble')tone(at,400*p,'sine',0.12,0.7,1400*p);
+ else if(name==='gun'){noise(at,0.18,1.0,500);tone(at,120,'sine',0.12,0.6,40)}
 }
+function noise(at,dur,g,fc){const n=Math.ceil(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=fc;const v=ctx.createGain();v.gain.setValueAtTime(g,at);v.gain.exponentialRampToValueAtTime(0.0001,at+dur);s.connect(f);f.connect(v);v.connect(master);s.start(at);s.stop(at+dur+0.02)}
 function play(e,at){const s=$('sound').value;
  if(e.t==='mark')snd(s,at,e.p);
  else if(e.t==='tick')tone(at,1900,'sine',0.025,0.1);
  else if(e.t==='cd')snd(s,at,0.75);
  else if(e.t==='go')tone(at,1320,'square',0.5,0.35);
  else if(e.t==='fin'){snd(s,at,1.5);snd(s,at+0.13,1.5);snd(s,at+0.26,1.5)}
+ else if(e.t==='done'){[523.25,659.25,783.99,1046.5].forEach((f,k)=>tone(at+k*0.13,f,'triangle',k===3?0.9:0.35,0.32));tone(at+0.39,2093,'sine',0.7,0.12)}
  else if(e.t==='warn'){tone(at,1000,'sine',0.08,0.25);tone(at+0.14,1000,'sine',0.08,0.25)}
 }
 
@@ -279,7 +294,7 @@ function build(w){
   seg.push({k:'rep',i,s:t,d:w.time});
   for(let k=1;k<=n;k++){const m=Math.min(k*w.every,w.dist),at=t+w.time*m/w.dist;
    if(w.ticks)[0.75,0.5,0.25].forEach(x=>{if(at-x>t+0.3)add(at-x,{t:'tick'})});
-   add(at,m>=w.dist?{t:'fin'}:{t:'mark',p:w.rise?1+0.07*(k-1):1})}
+   add(at,m>=w.dist?{t:i===w.reps?'done':'fin'}:{t:'mark',p:w.rise?1+0.07*(k-1):1})}
   t+=w.time;
   if(i<w.reps){
    seg.push({k:'rest',i,s:t,d:w.rest});
@@ -401,7 +416,7 @@ async function start(){
 }
 function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP();msPos();msUpdate(true)}
 function silence(){if(master){master.disconnect();master=null}ac()}
-function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}if(!$('awake').checked){try{lock&&lock.release()}catch(e){}lock=null}try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP();msEnd()}
+function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track'){if(done)setTimeout(()=>{if(!running)freeAudio()},2500);else freeAudio()}if(!done){silence();idle()}if(!$('awake').checked){try{lock&&lock.release()}catch(e){}lock=null}try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP();msEnd()}
 function skip(){
  if(!running||paused)return;const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);
  if(!s||s.k!=='rest'||s.s+s.d-now<=5)return;const jump=(s.s+s.d-5)-now;
@@ -579,7 +594,7 @@ function msStart(){
   ['seekbackward','seekforward','seekto','previoustrack'].forEach(a=>h(a,null))}
  msPos();msUpdate(true);clearInterval(msTimer);msTimer=setInterval(()=>{if(running)msUpdate(false)},1000);
 }
-function msEnd(){clearInterval(msTimer);msTimer=null;if(doneFlag){msUpdate(true)}else{try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}closeNote()}}
+function msEnd(){clearInterval(msTimer);msTimer=null;const clear=()=>{try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}closeNote()};if(doneFlag){msUpdate(true);setTimeout(()=>{if(!running)clear()},2600)}else clear()}
 /* live notification (Android and installed web apps): one silent card that updates in place */
 async function getSW(){if(swReg)return swReg;if(!('serviceWorker' in navigator))return null;try{swReg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){swReg=null}return swReg}
 async function notify(st,force){
