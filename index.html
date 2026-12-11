@@ -289,6 +289,7 @@ tr.top td{background:color-mix(in srgb,var(--red) 10%,transparent)}
 const $=id=>document.getElementById(id);
 const KEY='pacebeeper.v1';
 const ids=['reps','dist','time','every','rest','count','sound','vol','ticks','rise','awake','race','goal','repd','gname','gcode','grole'];
+function every50(){$('every').value=50}
 const presets=[
  {n:'4×200 @ 26, 5:00',v:{reps:4,dist:200,time:'26',every:50,rest:'5'}},
  {n:'6×150 @ 18.5, 3:00',v:{reps:6,dist:150,time:'18.5',every:50,rest:'3'}},
@@ -592,9 +593,10 @@ $('skipBtn').addEventListener('click',skip);
 $('testBtn').addEventListener('click',async()=>{ac();try{await ctx.resume()}catch(e){}await calib();const t=ctx.currentTime+0.05,r=$('rise').checked;[0,1,2].forEach(k=>play({t:'mark',p:r?1+0.07*k:1},t+k*0.5));play({t:'fin'},t+1.5)});
 $('vol').addEventListener('input',()=>{if(master)master.gain.value=+$('vol').value/100;save()});
 ['reps','dist','time','every','rest','count','sound','ticks','rise'].forEach(i=>$(i).addEventListener('input',()=>{if(!running){idle();save()}}));
+$('dist').addEventListener('change',()=>{if(!running){every50();idle();save()}});
 
 $('presets').innerHTML=presets.map((p,i)=>'<button class="chip" type="button" data-i="'+i+'">'+p.n+'</button>').join('');
-$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const v=presets[+b.dataset.i].v;Object.keys(v).forEach(k=>$(k).value=v[k]);idle();save()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const v=presets[+b.dataset.i].v;Object.keys(v).forEach(k=>$(k).value=v[k]);every50();idle();save()});
 
 /* ---------- calculator ---------- */
 const pcts=[100,97,95,92,90,87,85,80,75,70,65,60];
@@ -604,7 +606,7 @@ function calc(){
  $('tbody').innerHTML=pcts.map(p=>{const t=goal*(rd/race)/(p/100);return '<tr class="'+(p===100?'top':'')+'"><td>'+p+'%</td><td class="big">'+fmt2(t)+'</td><td>'+fmt2(t/rd*100)+'</td><td>'+(t/rd*50).toFixed(2)+' s</td><td><button class="use" type="button" data-t="'+t.toFixed(2)+'" data-d="'+rd+'">Use</button></td></tr>'}).join('');
 }
 $('tbody').addEventListener('click',e=>{const b=e.target.closest('.use');if(!b||running)return;$('dist').value=b.dataset.d;$('time').value=(+b.dataset.t)<60?b.dataset.t:fmt2(+b.dataset.t);
- if(+$('every').value>+b.dataset.d)$('every').value=Math.min(50,+b.dataset.d);idle();save();window.scrollTo({top:0,behavior:'smooth'})});
+ every50();idle();save();window.scrollTo({top:0,behavior:'smooth'})});
 ['race','goal','repd'].forEach(i=>$(i).addEventListener('input',()=>{calc();save()}));
 $('race').addEventListener('change',()=>{if(+$('repd').value>+$('race').value)$('repd').value=$('race').value;calc()});
 
@@ -839,7 +841,7 @@ $('shareW').addEventListener('click',async()=>{const w=read(),url=wLink(),txt=(w
  try{await navigator.clipboard.writeText(url);$('tmsg').textContent='Link copied. Send it to your team and it opens with this workout loaded.'}catch(e){$('tmsg').textContent=url}});
 function loadFromLink(){try{const q=new URLSearchParams(location.search).get('w');if(!q)return;const p=q.split('-');if(p.length<5)return;
  const [reps,dist,time,every,rest,count]=p;const ok=v=>v!==undefined&&v!==''&&/^[0-9:.]+$/.test(v);
- if(ok(reps))$('reps').value=Math.min(30,Math.max(1,+reps||1));if(ok(dist))$('dist').value=Math.min(5000,+dist||200);if(ok(time))$('time').value=time;if(ok(every))$('every').value=+every;
+ if(ok(reps))$('reps').value=Math.min(30,Math.max(1,+reps||1));if(ok(dist))$('dist').value=Math.min(5000,+dist||200);if(ok(time))$('time').value=time;every50();
  if(ok(rest)){const r=+rest;$('rest').value=r%60?mmss(r):String(r/60)}if(ok(count)&&[...$('count').options].some(o=>o.value===count))$('count').value=count;
  const lq=new URLSearchParams(location.search).get('l');if(lq){const L=lq.split('.').slice(0,30).map(z=>z.split('_')).filter(a=>a.length>=2&&a.every(v=>/^[0-9:.]+$/.test(v))).map(a=>({d:a[0],t:a[1],r:a[2]?(+a[2]%60?mmss(+a[2]):String(+a[2]/60)):'0'}));if(L.length){mix.on=true;mix.rows=L;mixSave();mixRender();mixMode()}}
  const u=new URL(location.href);u.searchParams.delete('w');u.searchParams.delete('l');history.replaceState(null,'',u.pathname+(u.search||''));$('tmsg').textContent='Workout loaded from a shared link. Check it, then hit Start.'}catch(e){}}
@@ -881,9 +883,10 @@ function mixRender(){const n=mix.rows.length;$('mixRows').innerHTML=mix.rows.map
 function mixMove(from,to){if(to<0||to>=mix.rows.length||from===to)return;const [r]=mix.rows.splice(from,1);mix.rows.splice(to,0,r);mixFixLast();mixSave()}
 function mixFixLast(){/* keep a rest on every rep but the last */for(let i=0;i<mix.rows.length-1;i++)if(mix.rows[i].r===''||mix.rows[i].r==='0')mix.rows[i].r='3';const l=mix.rows[mix.rows.length-1];if(l)l.r='0'}
 function mixMode(){$('mSame').classList.toggle('on',!mix.on);$('mMix').classList.toggle('on',mix.on);$('mixBox').hidden=!mix.on;$('fs').classList.toggle('fs-mix',mix.on);$('presets').hidden=mix.on;if(!running)idle()}
-$('mSame').addEventListener('click',()=>{if(running)return;mix.on=false;mixSave();mixMode()});
-$('mMix').addEventListener('click',()=>{if(running)return;mix.on=true;mixSave();mixRender();mixMode()});
+$('mSame').addEventListener('click',()=>{if(running)return;every50();mix.on=false;mixSave();mixMode()});
+$('mMix').addEventListener('click',()=>{if(running)return;every50();mix.on=true;mixSave();mixRender();mixMode()});
 $('mixRows').addEventListener('input',e=>{const row=e.target.closest('.mixrow');if(!row)return;mix.rows[+row.dataset.i][e.target.dataset.k]=e.target.value;mixSave();if(!running)idle()});
+$('mixRows').addEventListener('change',e=>{if(running||e.target.dataset.k!=='d')return;every50();save();idle()});
 $('mixRows').addEventListener('click',e=>{if(running)return;const row=e.target.closest('.mixrow');if(!row)return;const i=+row.dataset.i;
  if(e.target.closest('.more')){mixOpen=mixOpen===i?-1:i;mixRender();return}
  const b=e.target.closest('.mixact button');if(!b)return;const a=b.dataset.a;
@@ -904,7 +907,7 @@ $('mixAdd').addEventListener('click',()=>{if(running||mix.rows.length>=30)return
 const PT={60:'7.8',100:'13',150:'19.5',200:'27',300:'42',400:'60',500:'78',600:'1:35',800:'2:12',1000:'2:55'};
 const LAD=[['600-400-200',[600,400,200],['6','4']],['300-200-100',[300,200,100],['5','4']],['100-200-300-200-100',[100,200,300,200,100],['2','3','4','3']],['200-300-400-300-200',[200,300,400,300,200],['3','4','5','4']],['3 sets × 3×100',[100,100,100,100,100,100,100,100,100],['1.5','1.5','5','1.5','1.5','5','1.5','1.5']],['4×150 + 2×300',[150,150,150,150,300,300],['2','2','2','5','6']]];
 $('ladders').innerHTML=LAD.map((l,i)=>'<button class="chip" type="button" data-i="'+i+'">'+l[0]+'</button>').join('');
-$('ladders').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const l=LAD[+b.dataset.i];mix.rows=l[1].map((d,k)=>({d:String(d),t:PT[d]||'30',r:k<l[1].length-1?l[2][k]:'0'}));mixSave();mixRender();idle()});
+$('ladders').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const l=LAD[+b.dataset.i];mix.rows=l[1].map((d,k)=>({d:String(d),t:PT[d]||'30',r:k<l[1].length-1?l[2][k]:'0'}));every50();save();mixSave();mixRender();idle()});
 function hm(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);return h?h+' h '+(m?m+' min':''):(sec<90?Math.round(sec)+' s':Math.round(sec/60)+' min')}
 function clockAt(ms){return new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 let estLast='';function estTick(){let t='';
@@ -915,7 +918,7 @@ setInterval(estTick,1000);
 if(/[?&]pbtest/.test(location.search))window.__pbMeasure=async snd=>{$('sound').value=snd;await calib();const res={};for(const t of NT.concat(['tick'])){const o2=new OfflineAudioContext(1,Math.ceil(2.2*SR),SR),sc=ctx,sm=master;ctx=o2;master=o2.createGain();master.gain.value=1;master.connect(o2.destination);try{play({t,p:1},0.02)}finally{ctx=sc;master=sm}const d=(await o2.startRendering()).getChannelData(0);let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v));res[t]=+pk.toFixed(2)}return res};
 mixRender();mixMode();
 try{if(!localStorage.getItem('pacebeeper.vol100')){localStorage.setItem('pacebeeper.vol100','1');const st=JSON.parse(localStorage.getItem(KEY)||'null');if(st&&st.vol!==undefined){st.vol='100';localStorage.setItem(KEY,JSON.stringify(st))}}}catch(e){}
-load();loadFromLink();idle();calc();ui();
+load();every50();loadFromLink();idle();calc();ui();
 }
 </script>
 <footer class="band foot"><div class="wrap">Want a speed program built for your sport? <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed custom programs</a></div></footer>
