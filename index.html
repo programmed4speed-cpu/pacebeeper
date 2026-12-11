@@ -482,7 +482,7 @@ $('presets').innerHTML=presets.map((p,i)=>'<button class="chip" type="button" da
 $('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const v=presets[+b.dataset.i].v;Object.keys(v).forEach(k=>$(k).value=v[k]);idle();save()});
 
 /* ---------- calculator ---------- */
-const pcts=[100,97,95,92,90,87,85,80,75];
+const pcts=[100,97,95,92,90,87,85,80,75,70,65,60];
 function calc(){
  const race=+$('race').value,goal=parseT($('goal').value),rd=Math.max(1,+$('repd').value||race);
  if(!(goal>0)){$('tbody').innerHTML='<tr><td colspan="5">Enter a goal time like 22.50 or 1:52.0</td></tr>';return}
