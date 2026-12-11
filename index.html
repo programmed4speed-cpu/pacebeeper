@@ -84,7 +84,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
   <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
   <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
   <p class="lede">Set your workout, press start, and run to the beeps. Countdown, splits and rest are handled for you.</p>
-  <div class="offer" id="offer"><span id="offerTxt"><b>Your first workout is free.</b> After that it's $2.99 once, or DM us for a free code.</span><button type="button" class="obtn" id="offerBtn">Unlock</button></div>
+  <div class="offer" id="offer"><span id="offerTxt"><b>FREE for the first users with a code.</b> DM @programmed4speed for yours, or buy it once for $2.99.</span><button type="button" class="obtn" id="offerBtn">Unlock</button></div>
 </div></header>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap tabrow" role="tablist"><button type="button" role="tab" data-tab="workout" class="on" aria-selected="true">Workout</button><button type="button" role="tab" data-tab="group" aria-selected="false">Group <span class="gbadge" id="gbadge" hidden></span></button><button type="button" role="tab" data-tab="calc" aria-selected="false">Pace calculator</button></div></nav>
 
@@ -556,7 +556,7 @@ function onCmd(c){
 function coachInfo(){if(!grp)return;const n=[...runners.values()].filter(r=>r.st.armed&&!r.st.run).length;
  $('gall').disabled=!n;$('gall').textContent=n?'Start everyone ('+n+' ready)':'Start everyone';
  $('gcnote').textContent=n?'All ready runners start together in 3 seconds.':'Waiting for runners to tap Get ready.'}
-$('gready').addEventListener('click',()=>{if(!armed&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=false;$('ud').showModal();return}arm()});
+$('gready').addEventListener('click',()=>{if(!armed&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=!TRIAL_ON;$('ud').showModal();return}arm()});
 $('gall').addEventListener('click',()=>{if(!grp||gRole!=='watch')return;grp.cmd({t:'start',d:3000}).catch(()=>{});$('gall').disabled=true;$('gcnote').textContent='Start sent. Everyone who was ready starts in 3 seconds.';setTimeout(coachInfo,4000)});
 function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP();msPos();msUpdate(true)}
 function silence(){if(master){master.disconnect();master=null}ac()}
@@ -569,20 +569,23 @@ function skip(){
 }
 setInterval(()=>{if(running&&!paused){const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);$('skipBtn').disabled=!(s&&s.k==='rest'&&s.s+s.d-now>5)}else $('skipBtn').disabled=true},250);
 
-$('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=false;$('ud').showModal();return}if(!askLock())start()});
+$('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=!TRIAL_ON;$('ud').showModal();return}if(!askLock())start()});
 /* ---------- unlock ($2.99 or a free code) ---------- */
 const UK='pacebeeper.unlock',BUY_URL='https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06';
 const UH=new Set(["71ee2308ea82cce591b79207","2993cd4997f5e21e19835860","fcbc4c8ddb98ff6a59f60e28","e14ccd7ea90c47b6c073f12b","9ce30633b41f3517e578bcfb","7e00ba38f2ce92a2bde0980b","f6ff9b4fed6fc3906338edec","64fdfc6729443e9b8355244a","face4cfc5af146320de146e7","ef1e13881a6ec213548068b6","f0b9f81e55e582c28a4cfd50","753bf9d9518f31e0d4d57f58", "b2bd9821f477a1e663b0adfa", "9e50706767e7aadbc2ffdd1a", "7e08dafb339b1fe81b9c4473", "f395f48d362c8b3827d3b05f", "28f7a00b99c1f98a65046911", "7f4a7fb0f5452c799f5627c1", "6f4fdedf57d275aa8ecf0775", "f012d081ab32c953809ac128", "39b502029af0bf9302924716", "642c3ebdbf3a0f966498954f", "2da2f51a0b2889bf8cad2d43", "e51110db2af6e89a229f1b3d", "c235390d88649a3aa276b8a9", "67dff9cbf070da0a157455b7", "2992bd7215530bdb891a3a46", "e524a4609929271b4e914ede", "de44631b4304469ad3527d55", "ba3af1ea75761fbb104d16b9", "dc89f89b8a5a096cf961e272", "585b07440df31d1ab95b73f0", "a52844fbc1b32c3102dbe82b", "fbbf14c40bdecf33a96d3cf6", "d6fabbf6dbe4e9995d486b9b", "89f826122679e9fbc315c675", "b138e82c3fd61516ace89329", "2fb3bd89d9e85b6b1f15940d", "453ab63e4760ec6a22618e01", "4fb8da32f61e6fc12e70ba74", "665b9a10dc5bb592e9606f59", "0bba5bc2e3250c429d3451f4", "cfe4e7db7000cd16499cc64b", "546f968d4ee7e96ec5f76580", "f7989c4b72780d34311d7963", "1fbbc1abe6f67dd93aa2bfb5", "a88340d8a7e29e7f234bf2aa", "3f42f53f9b7578f8ad1d40ac", "97ca9c20b02b2c50011171dc", "f487bf8fcddf74ccc0e6e711", "50f22ff6634a69b95f3edf57", "72d822fb36ac27ce31843e5a", "a90da0377f2834edbb011e33", "f35ffa163e680abcf8d7f429", "ce3af2fb9a838e83329b0ab9", "8cfccc6b3744224e39bb24c5", "4c664c993944bec38c4e5c9b", "3a86da6a3ed681ae3c62d2bf", "177e79ae5a85ade7b79ec5bd", "21fc5141085552d4daaabb4e", "a513af079deef183498899a4", "d9ff159b83ab081e7c5c26f7", "3483d526063f7e323027ec0e", "e64eda6ca5dd26aa21041064", "e116c0146888c30a7bae5164", "88600b135ae243dfc3297994", "cded66abe251e5966dad74b2", "ef4798e8b23b5ec5a1a0c0d8", "71c7480d1c36d69ea8cd289f", "60abab98d77dd22ef0ede67b", "3bc0e775879d31f4f39b5cb0", "0db9d2ccf1f9d1f43ae13be7", "704ef8d581d7535304ea7496", "30c2f73ec3e4c92bc02e9707", "5ee3a4ce7912cefaadd3081e", "8f2411bbb72f384837edc577"]);
 function ckGet(){const m=document.cookie.match(/(?:^|; )pbu=([0-9a-f]{24})/);return m?m[1]:''}
 function saveUnlock(h){setTimeout(()=>{try{offerUI()}catch(e){}},0);try{localStorage.setItem(UK,h)}catch(e){}try{document.cookie='pbu='+h+'; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+/* FREE FIRST WORKOUT: set TRIAL_ON=true to turn it back on (all the logic below stays ready) */
+const TRIAL_ON=false;
 const TK='pacebeeper.trial';
-function trialUsed(){try{if(localStorage.getItem(TK))return true}catch(e){}return /(?:^|; )pbt=1/.test(document.cookie)}
+function trialUsed(){if(!TRIAL_ON)return true;try{if(localStorage.getItem(TK))return true}catch(e){}return /(?:^|; )pbt=1/.test(document.cookie)}
 function useTrial(){try{localStorage.setItem(TK,String(Date.now()))}catch(e){}try{document.cookie='pbt=1; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}offerUI()}
 function canRun(){return unlocked()||!trialUsed()}
 function offerUI(){const o=document.getElementById('offer');if(!o)return;const t=document.getElementById('offerTxt'),b=document.getElementById('offerBtn');
  if(unlocked()){o.classList.add('done');t.innerHTML='<b>Unlocked for good.</b> Thanks for supporting P4S.';b.hidden=true}
  else if(!trialUsed()){o.classList.remove('done');t.innerHTML="<b>Your first workout is free.</b> After that it's $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock'}
- else{o.classList.remove('done');t.innerHTML="<b>You've used your free workout.</b> Unlock it for $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock now'}}
+ else if(TRIAL_ON){o.classList.remove('done');t.innerHTML="<b>You've used your free workout.</b> Unlock it for $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock now'}
+ else{o.classList.remove('done');t.innerHTML='<b>FREE for the first users with a code.</b> DM @programmed4speed for yours, or buy it once for $2.99.';b.hidden=false;b.textContent='Unlock'}}
 const unlocked=()=>{let h='';try{h=localStorage.getItem(UK)||''}catch(e){}if(UH.has(h))return true;const c=ckGet();if(UH.has(c)){saveUnlock(c);return true}return false};
 async function hcode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 if(BUY_URL)$('uBuy').href=BUY_URL;
@@ -993,7 +996,7 @@ try{const t=sessionStorage.getItem('pb.tab');if(t&&t!=='workout')showTab(t)}catc
 function gBadge(){const n=runners.size;const g=$('gbadge');g.hidden=!grp;g.textContent=grp?(n?String(n):'•'):''}
 setInterval(gBadge,1500);
 /* ---------- offer bar ---------- */
-$('offerBtn').addEventListener('click',()=>{$('umsg').textContent='';$('uTrial').hidden=!trialUsed();$('ud').showModal()});
+$('offerBtn').addEventListener('click',()=>{$('umsg').textContent='';$('uTrial').hidden=!TRIAL_ON||!trialUsed();$('ud').showModal()});
 offerUI();
 setInterval(()=>{if(running&&!unlocked()&&!trialUsed()&&plan&&getNow()>Math.min(60,plan.total*0.5))useTrial()},2000);
 /* ---------- load-a-workout dropdown ---------- */
