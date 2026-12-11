@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P4S Pace Beeper | Programmed4Speed</title>
 <meta name="description" content="Free track and field pace beeper from Programmed4Speed. Build an interval workout, hear a beep at every mark, and hold your target pace.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c23b22">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pace Beeper">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +44,9 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .freecta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--hi);color:#1b1715;border-radius:14px;padding:12px 16px;margin-top:12px;max-width:720px}.freecta b{font-family:"Barlow Condensed";font-size:24px}.freecta a{background:#1b1715;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none}
 .cust{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.cust summary{cursor:pointer;font-family:"Barlow Condensed";font-weight:700;font-size:22px}.crow{margin:10px 0}.clab{font-weight:600;font-size:15px}.sws{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.sw.on{border-color:var(--ink)}.small2{font-size:13px;color:var(--mut);margin:8px 0 0}
 .run.huge .clock{font-size:clamp(130px,30vw,280px)}.run.notrack .trk,.run.notrack .legend{display:none}
-.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo{background:var(--red);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.tbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--red);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}.tmsg{font-size:14px;color:var(--mut);margin:2px 0 8px;min-height:1px}
+.doneimg{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;background:#000;display:block;margin:6px 0 10px}
+.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo,#doneShare{background:var(--red);color:#fff}
 .lsd .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}#lsYes{background:var(--red);color:#fff}.lsd::backdrop{background:rgba(0,0,0,.55)}.lsd h2{font-size:30px;margin-bottom:8px}.lsd p{margin:0 0 10px}.lsd .small{font-size:14px;color:var(--mut)}.lsb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.lsb .btn{flex:1}
 .p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
 .p4s:hover{text-decoration:underline}
@@ -100,6 +109,18 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
       <div class="lsb"><button class="btn" id="uGo" type="button">Unlock</button><a class="btn ghost ubuy" id="uBuy" href="https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06">Buy for $2.99</a></div>
       <button class="ux" id="uClose" type="button" aria-label="Close">×</button>
     </dialog>
+    <dialog id="doneD" class="lsd" aria-labelledby="doneT">
+      <h2 id="doneT">Workout done! 🔥</h2>
+      <img class="doneimg" id="doneImg" alt="Your workout card">
+      <p class="small">Post it to your story and tag <b>@programmed4speed</b>.</p>
+      <div class="lsb"><button class="btn" id="doneShare" type="button">Share to story</button><a class="btn ghost ubuy" id="doneDl" download="p4s-workout.png">Save image</a></div>
+      <button class="ux" id="doneX" type="button" aria-label="Close">×</button>
+    </dialog>
+    <dialog id="instD" class="lsd" aria-labelledby="instT">
+      <h2 id="instT">Add it to your home screen</h2>
+      <p id="instTxt">On iPhone: tap the Share button in Safari, then <b>Add to Home Screen</b>. It opens full screen like an app, with the P4S icon.</p>
+      <div class="lsb"><button class="btn" id="instOk" type="button">Got it</button></div>
+    </dialog>
     <dialog id="lsd" class="lsd" aria-labelledby="lsdT">
       <h2 id="lsdT">Show your workout on your lock screen?</h2>
       <p>Lock your phone mid-workout and a live workout card pops up, like a pinned live score: your rep, your clock, your spot on the track and a progress bar, with pause and skip-rest buttons. The beeps keep playing the whole time.</p>
@@ -128,6 +149,8 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
 </style>
   <div class="setup">
     <h2>Workout</h2>
+    <div class="tools"><button type="button" class="tbtn" id="shareW">Share this workout</button><button type="button" class="tbtn" id="installB">Add to home screen</button></div>
+    <p class="tmsg" id="tmsg" role="status"></p>
     <div class="presets" id="presets"></div>
     <fieldset id="fs">
       <div class="grid">
@@ -414,7 +437,7 @@ function frame(){
  else if(s.k==='rep'){const e=now-s.s,m=Math.min(w.dist,(Math.floor(e/(w.time*w.every/w.dist))+1)*w.every);
   $('phase').textContent='Rep '+s.i+' of '+w.reps;$('clock').textContent=fmt(Math.max(0,e));$('sub').textContent='Target '+fmt(w.time)+'. Next mark '+m+' m';setRunner(Math.min(1,e/w.time));setSub('Rep '+s.i+' of '+w.reps)}
  else if(s.k==='rest'){$('phase').textContent='Rest';$('clock').textContent=mmss(s.s+s.d-now);$('sub').textContent='Next: rep '+(s.i+1)+' of '+w.reps+'. Walk back to the start';setRunner(0);setSub('Rest, then rep '+(s.i+1))}
- else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';$('pct').textContent='100%';doneFlag=true;stop(true);return}
+ else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';$('pct').textContent='100%';doneFlag=true;stop(true);setTimeout(showDone,1300);return}
  $('prog').style.width=Math.min(100,now/plan.total*100)+'%';$('pct').textContent=Math.min(100,Math.floor(now/plan.total*100))+'%';
  msUpdate(false);
  raf=requestAnimationFrame(frame);
@@ -708,7 +731,53 @@ $('pClock').addEventListener('change',()=>{prefs.clock=$('pClock').value;savePre
 $('pTrack').addEventListener('change',()=>{prefs.track=$('pTrack').checked;savePrefs()});
 [['pLsPhase','lsPhase'],['pLsClock','lsClock'],['pLsPct','lsPct'],['pLsNext','lsNext'],['pLsLeft','lsLeft']].forEach(([i,k])=>$(i).addEventListener('change',()=>{prefs[k]=$(i).checked;savePrefs()}));
 applyPrefs();
-load();idle();calc();ui();
+/* ---------- share workout link ---------- */
+function wParam(w){return [w.reps,w.dist,fmt(w.time).replace(/\.0$/,''),w.every,Math.round(w.rest),w.count].join('-')}
+function wLink(){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('w',wParam(read()));return u.toString()}
+$('shareW').addEventListener('click',async()=>{const w=read(),url=wLink(),txt=w.reps+' × '+w.dist+' m at '+fmt(w.time)+', '+mmss(w.rest)+' rest on the P4S Pace Beeper';
+ try{if(navigator.share){await navigator.share({title:'P4S Pace Beeper workout',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);$('tmsg').textContent='Link copied. Send it to your team and it opens with this workout loaded.'}catch(e){$('tmsg').textContent=url}});
+function loadFromLink(){try{const q=new URLSearchParams(location.search).get('w');if(!q)return;const p=q.split('-');if(p.length<5)return;
+ const [reps,dist,time,every,rest,count]=p;const ok=v=>v!==undefined&&v!==''&&/^[0-9:.]+$/.test(v);
+ if(ok(reps))$('reps').value=Math.min(30,Math.max(1,+reps||1));if(ok(dist))$('dist').value=Math.min(5000,+dist||200);if(ok(time))$('time').value=time;if(ok(every))$('every').value=+every;
+ if(ok(rest)){const r=+rest;$('rest').value=r%60?mmss(r):String(r/60)}if(ok(count)&&[...$('count').options].some(o=>o.value===count))$('count').value=count;
+ const u=new URL(location.href);u.searchParams.delete('w');history.replaceState(null,'',u.pathname+(u.search||''));$('tmsg').textContent='Workout loaded from a shared link. Check it, then hit Start.'}catch(e){}}
+/* ---------- install as app ---------- */
+let instEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone())$('installB').style.display='none';
+$('installB').addEventListener('click',async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('instTxt').innerHTML=ios?'On iPhone: open this page in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen like an app, with the P4S icon.':'Open your browser menu (⋮) and tap <b>Install app</b> or <b>Add to Home screen</b>. It opens full screen like an app, with the P4S icon.';$('instD').showModal()});
+$('instOk').addEventListener('click',()=>$('instD').close());
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{getSW()});
+/* ---------- post-workout share card ---------- */
+let doneBlob=null,doneUrl=null;
+function storyCard(w){const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');const col=prefs.color||'#c23b22';
+ const grd=g.createLinearGradient(0,0,0,1920);grd.addColorStop(0,col);grd.addColorStop(1,'#120f0e');g.fillStyle=grd;g.fillRect(0,0,1080,1920);
+ g.fillStyle='rgba(255,255,255,.06)';for(let x=-1920;x<1080;x+=90){g.beginPath();g.moveTo(x,1920);g.lineTo(x+1920,0);g.lineTo(x+1950,0);g.lineTo(x+30,1920);g.fill()}
+ g.textAlign='center';g.fillStyle='#fff';const BC='"Barlow Condensed","Arial Narrow",sans-serif';
+ g.font='700 64px '+BC;g.fillText('P4S PACE BEEPER',540,230);
+ g.fillStyle='#ffd84a';g.font='700 120px '+BC;g.fillText('WORKOUT DONE',540,420);
+ g.fillStyle='#fff';g.font='700 230px '+BC;g.fillText(w.reps+' × '+w.dist,540,720);
+ g.font='600 72px '+BC;g.fillText('meters at '+fmt(w.time)+' each',540,820);
+ g.font='600 58px '+BC;g.fillStyle='rgba(255,255,255,.85)';g.fillText((w.reps>1?mmss(w.rest)+' rest · ':'')+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}),540,910);
+ // track oval
+ const cx=540,cy=1260,rw=760,rh=380;g.lineWidth=60;g.strokeStyle='#962a16';g.beginPath();g.ellipse(cx,cy,rw/2,rh/2,0,0,Math.PI*2);g.stroke();
+ g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.ellipse(cx,cy,rw/2-30,rh/2-30,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(cx,cy,rw/2+30,rh/2+30,0,0,Math.PI*2);g.stroke();
+ g.fillStyle='#3d8a47';g.beginPath();g.ellipse(cx,cy,rw/2-34,rh/2-34,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#fff';g.font='700 110px '+BC;g.fillText('✓ '+w.reps+'/'+w.reps,cx,cy+38);
+ g.fillStyle='#ffd84a';g.font='700 66px '+BC;g.fillText('@programmed4speed',540,1640);
+ g.fillStyle='rgba(255,255,255,.8)';g.font='600 44px '+BC;g.fillText('Train with the P4S Pace Beeper · link in bio',540,1720);
+ return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
+async function showDone(){if(running||!plan)return;const w=plan.w;try{doneBlob=await storyCard(w)}catch(e){doneBlob=null}if(!doneBlob)return;
+ if(doneUrl)URL.revokeObjectURL(doneUrl);doneUrl=URL.createObjectURL(doneBlob);$('doneImg').src=doneUrl;$('doneDl').href=doneUrl;
+ try{$('doneD').showModal()}catch(e){}}
+$('doneX').addEventListener('click',()=>$('doneD').close());
+$('doneShare').addEventListener('click',async()=>{if(!doneBlob)return;const f=new File([doneBlob],'p4s-workout.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Workout done',text:'Ran it with the P4S Pace Beeper @programmed4speed'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('doneDl').click()});
+
+load();loadFromLink();idle();calc();ui();
 }
 </script>
 <footer class="band foot"><div class="wrap">Want a speed program built for your sport? <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed custom programs</a></div></footer>
