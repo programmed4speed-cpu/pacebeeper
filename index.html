@@ -31,6 +31,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 header.band{padding-bottom:0}
 header h1{font-size:clamp(34px,5vw,48px)}
 header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
+.beta{display:inline-block;vertical-align:middle;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:var(--hi);color:#1b1715;border-radius:999px;padding:3px 12px;margin-left:6px}
+.wip{margin-top:6px!important;font-size:14px}
+.lsd{max-width:440px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}.lsd{position:relative}.lsd label{display:block;margin-top:6px;font-weight:600}.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo{background:var(--red);color:#fff}
+.lsd .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}#lsYes{background:var(--red);color:#fff}.lsd::backdrop{background:rgba(0,0,0,.55)}.lsd h2{font-size:30px;margin-bottom:8px}.lsd p{margin:0 0 10px}.lsd .small{font-size:14px;color:var(--mut)}.lsb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.lsb .btn{flex:1}
 .p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
 .p4s:hover{text-decoration:underline}
 .foot{text-align:center;color:var(--mut);font-size:15px}.foot a{color:var(--red);font-weight:600}
@@ -59,8 +63,9 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 </style>
 <header class="band"><div class="wrap">
   <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
-  <h1>P4S Pace Beeper</h1>
+  <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
   <p>Build your workout, hit start, and run to the beeps. A countdown starts the first rep, rest runs on its own, and the next rep starts right after.</p>
+  <p class="wip">Still a work in progress. New features are coming, and feedback is welcome in our DMs. Unlock it once for $2.99.</p>
 </div></header>
 
 <section class="band"><div class="wrap main">
@@ -77,8 +82,23 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
       <button class="btn ghost" id="skipBtn" disabled>Skip rest</button>
       <button class="btn ghost" id="stopBtn" disabled>Stop</button>
     </div>
-    <p class="note">Rest starts when the target time runs out. In normal mode keep the screen on. Want to lock your phone? Turn on lock-screen mode and test it once before a real session. Bluetooth earbuds lag a little, so set the audio delay below.</p>
+    <p class="note">Rest starts when the target time runs out. You can lock your phone: the whole workout plays like a song, so the beeps keep going and the workout shows on your lock screen. Set the volume before you press start.</p>
     <audio id="aud" preload="auto" playsinline></audio>
+    <dialog id="ud" class="lsd" aria-labelledby="udT">
+      <h2 id="udT">Unlock the P4S Pace Beeper</h2>
+      <p><b>$2.99, one time.</b> You get every feature, plus all updates while it's in beta.</p>
+      <p class="small">First users get it free: DM <b>@programmed4speed</b> on Instagram for a free code.</p>
+      <label>Unlock code<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
+      <p class="small" id="umsg" role="status"></p>
+      <div class="lsb"><button class="btn" id="uGo" type="button">Unlock</button><a class="btn ghost ubuy" id="uBuy" href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Buy for $2.99</a></div>
+      <button class="ux" id="uClose" type="button" aria-label="Close">×</button>
+    </dialog>
+    <dialog id="lsd" class="lsd" aria-labelledby="lsdT">
+      <h2 id="lsdT">Show your workout on your lock screen?</h2>
+      <p>Lock your phone mid-workout and a live workout card pops up, like a pinned live score: your rep, your clock, your spot on the track and a progress bar, with pause and skip-rest buttons. The beeps keep playing the whole time.</p>
+      <p class="small">On Android you'll also be asked to allow one silent notification that updates as you go. You can turn this off any time.</p>
+      <div class="lsb"><button class="btn" id="lsYes" type="button">Yes, show it</button><button class="btn ghost" id="lsNo" type="button">Not now</button></div>
+    </dialog>
   </div>
 
 <style>
@@ -117,11 +137,10 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
       </div>
       <div class="grid" style="margin-top:12px">
         <label>Volume<input id="vol" type="range" min="0" max="100" value="90" style="padding:0"></label>
-        <label>Audio delay (ms)<input id="offset" type="number" inputmode="numeric" min="0" max="600" step="10" value="0"></label>
       </div>
       <label class="chk"><input id="ticks" type="checkbox" checked> Soft ticks just before each beep</label>
       <label class="chk"><input id="rise" type="checkbox" checked> Beeps rise in pitch through the rep</label>
-      <label class="chk"><input id="bg" type="checkbox"> Lock-screen mode: plays the whole workout as one audio track, like a song, so it can keep going with the screen off</label>
+      <label class="chk"><input id="lsChk" type="checkbox"> Show the live workout card on my lock screen</label>
     </fieldset>
     <p class="sum" id="sum"></p>
   </div>
@@ -153,7 +172,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
 </style>
 <section class="band grp" id="group"><div class="wrap">
   <h2>Group tracking</h2>
-  <p class="lead">Runners and coaches join the same group code. A coach can watch every runner's rep, rest and spot on the track live. Everyone needs this page shared with them and open.</p>
+  <p class="lead">Runners and coaches join the same group code. A coach can watch every runner's rep, rest and spot on the track live. Everyone opens this page, enters the same code and taps Join.</p>
   <div class="gform">
     <label>Your name<input id="gname" type="text" maxlength="40" placeholder="Your name" autocomplete="nickname"></label>
     <div class="gcode"><label>Group code<input id="gcode" type="text" maxlength="40" placeholder="track-4k9z" autocapitalize="off" spellcheck="false"></label><button class="gbtn alt" id="gnew" type="button">New</button></div>
@@ -201,7 +220,7 @@ tr.top td{background:color-mix(in srgb,var(--red) 10%,transparent)}
 {
 const $=id=>document.getElementById(id);
 const KEY='pacebeeper.v1';
-const ids=['reps','dist','time','every','rest','count','sound','vol','offset','ticks','rise','bg','race','goal','repd','gname','gcode','grole'];
+const ids=['reps','dist','time','every','rest','count','sound','vol','ticks','rise','race','goal','repd','gname','gcode','grole'];
 const presets=[
  {n:'4×200 @ 26, 5:00',v:{reps:4,dist:200,time:'26',every:50,rest:'5:00'}},
  {n:'6×150 @ 18.5, 3:00',v:{reps:6,dist:150,time:'18.5',every:50,rest:'3:00'}},
@@ -219,7 +238,7 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)
 
 function read(){
  const w={reps:Math.max(1,Math.round(+$('reps').value||1)),dist:Math.max(1,+$('dist').value||200),time:parseT($('time').value),every:Math.max(1,+$('every').value||50),
-  rest:parseT($('rest').value),count:+$('count').value,sound:$('sound').value,offset:Math.max(0,+$('offset').value||0),ticks:$('ticks').checked,rise:$('rise').checked};
+  rest:parseT($('rest').value),count:+$('count').value,sound:$('sound').value,offset:0,ticks:$('ticks').checked,rise:$('rise').checked};
  if(!(w.time>0))w.time=26; if(!(w.rest>=0))w.rest=0; if(w.every>w.dist)w.every=w.dist; return w;
 }
 
@@ -346,39 +365,55 @@ function frame(){
  else if(s.k==='rest'){$('phase').textContent='Rest';$('clock').textContent=mmss(s.s+s.d-now);$('sub').textContent='Next: rep '+(s.i+1)+' of '+w.reps+'. Walk back to the start';setRunner(0);setSub('Rest, then rep '+(s.i+1))}
  else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';doneFlag=true;stop(true);return}
  $('prog').style.width=Math.min(100,now/plan.total*100)+'%';
+ msUpdate(false);
  raf=requestAnimationFrame(frame);
 }
 async function start(){
  ac();try{await ctx.resume()}catch(e){}
- if(running&&paused){paused=false;if(mode==='track'){try{await aud.play()}catch(e){}}ui();raf=requestAnimationFrame(frame);pushP();return}
+ if(running&&paused){paused=false;if(mode==='track'){try{await aud.play()}catch(e){}}ui();raf=requestAnimationFrame(frame);pushP();msPos();msUpdate(true);return}
  save();plan=build(read());drawTrack(plan.w);
- if($('bg').checked){
+ let fell=false;
+ {
   mode='track';aud.src=SILENT;aud.play().catch(()=>{});
   $('startBtn').disabled=true;$('startBtn').textContent='Preparing audio…';$('fs').disabled=true;
   try{aurl=await render(plan);aud.src=aurl;aud.currentTime=0;await aud.play()}
-  catch(e){freeAudio();mode='live';$('fs').disabled=false;ui();$('sub').textContent='Lock-screen mode could not start on this browser. Turn it off and use normal mode.';return}
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:'Pace beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}
- }else{mode='live';t0=ctx.currentTime+0.15;idx=0;timer=setInterval(sched,25)}
- running=true;paused=false;doneFlag=false;if(mode==='live')sched();wake();ui();raf=requestAnimationFrame(frame);pushP();
+  catch(e){freeAudio();mode='live';fell=true}
+ }
+ if(mode==='live'){t0=ctx.currentTime+0.15;idx=0;timer=setInterval(sched,25)}
+ running=true;paused=false;doneFlag=false;if(mode==='live')sched();wake();ui();raf=requestAnimationFrame(frame);pushP();msStart();
+ if(fell)$('sub').textContent='This browser blocked lock-screen audio, so keep the screen on for this workout.';
 }
-function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP()}
+function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP();msPos();msUpdate(true)}
 function silence(){if(master){master.disconnect();master=null}ac()}
-function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}try{lock&&lock.release()}catch(e){}lock=null;try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP()}
+function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}try{lock&&lock.release()}catch(e){}lock=null;try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP();msEnd()}
 function skip(){
  if(!running||paused)return;const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);
  if(!s||s.k!=='rest'||s.s+s.d-now<=5)return;const jump=(s.s+s.d-5)-now;
- if(mode==='track'){aud.currentTime=aud.currentTime+jump;setTimeout(pushP,100);return}
+ if(mode==='track'){aud.currentTime=aud.currentTime+jump;setTimeout(()=>{pushP(true);msPos();msUpdate(true)},100);return}
  silence();t0-=jump;const n2=ctx.currentTime-t0;idx=plan.ev.findIndex(e=>e.at>=n2);if(idx<0)idx=plan.ev.length;pushP();
 }
 setInterval(()=>{if(running&&!paused){const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);$('skipBtn').disabled=!(s&&s.k==='rest'&&s.s+s.d-now>5)}else $('skipBtn').disabled=true},250);
 
-$('startBtn').addEventListener('click',start);
+$('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!unlocked()){$('umsg').textContent='';$('ud').showModal();return}if(!askLock())start()});
+/* ---------- unlock ($2.99 or a free code) ---------- */
+const UK='pacebeeper.unlock',BUY_URL='';
+const UH=new Set(["753bf9d9518f31e0d4d57f58", "b2bd9821f477a1e663b0adfa", "9e50706767e7aadbc2ffdd1a", "7e08dafb339b1fe81b9c4473", "f395f48d362c8b3827d3b05f", "28f7a00b99c1f98a65046911", "7f4a7fb0f5452c799f5627c1", "6f4fdedf57d275aa8ecf0775", "f012d081ab32c953809ac128", "39b502029af0bf9302924716", "642c3ebdbf3a0f966498954f", "2da2f51a0b2889bf8cad2d43", "e51110db2af6e89a229f1b3d", "c235390d88649a3aa276b8a9", "67dff9cbf070da0a157455b7", "2992bd7215530bdb891a3a46", "e524a4609929271b4e914ede", "de44631b4304469ad3527d55", "ba3af1ea75761fbb104d16b9", "dc89f89b8a5a096cf961e272", "585b07440df31d1ab95b73f0", "a52844fbc1b32c3102dbe82b", "fbbf14c40bdecf33a96d3cf6", "d6fabbf6dbe4e9995d486b9b", "89f826122679e9fbc315c675", "b138e82c3fd61516ace89329", "2fb3bd89d9e85b6b1f15940d", "453ab63e4760ec6a22618e01", "4fb8da32f61e6fc12e70ba74", "665b9a10dc5bb592e9606f59", "0bba5bc2e3250c429d3451f4", "cfe4e7db7000cd16499cc64b", "546f968d4ee7e96ec5f76580", "f7989c4b72780d34311d7963", "1fbbc1abe6f67dd93aa2bfb5", "a88340d8a7e29e7f234bf2aa", "3f42f53f9b7578f8ad1d40ac", "97ca9c20b02b2c50011171dc", "f487bf8fcddf74ccc0e6e711", "50f22ff6634a69b95f3edf57", "72d822fb36ac27ce31843e5a", "a90da0377f2834edbb011e33", "f35ffa163e680abcf8d7f429", "ce3af2fb9a838e83329b0ab9", "8cfccc6b3744224e39bb24c5", "4c664c993944bec38c4e5c9b", "3a86da6a3ed681ae3c62d2bf", "177e79ae5a85ade7b79ec5bd", "21fc5141085552d4daaabb4e", "a513af079deef183498899a4", "d9ff159b83ab081e7c5c26f7", "3483d526063f7e323027ec0e", "e64eda6ca5dd26aa21041064", "e116c0146888c30a7bae5164", "88600b135ae243dfc3297994", "cded66abe251e5966dad74b2", "ef4798e8b23b5ec5a1a0c0d8", "71c7480d1c36d69ea8cd289f", "60abab98d77dd22ef0ede67b", "3bc0e775879d31f4f39b5cb0", "0db9d2ccf1f9d1f43ae13be7", "704ef8d581d7535304ea7496", "30c2f73ec3e4c92bc02e9707", "5ee3a4ce7912cefaadd3081e", "8f2411bbb72f384837edc577"]);
+const unlocked=()=>{try{return UH.has(localStorage.getItem(UK)||'')}catch(e){return false}};
+async function hcode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+if(BUY_URL)$('uBuy').href=BUY_URL;
+$('uClose').addEventListener('click',()=>$('ud').close());
+async function tryCode(){const c=$('ucode').value.trim().toUpperCase().replace(/\s+/g,'');if(!c){$('umsg').textContent='Enter your code.';return}
+ let h='';try{h=await hcode(c)}catch(e){$('umsg').textContent='This browser could not check the code. Try Safari or Chrome.';return}
+ if(UH.has(h)){try{localStorage.setItem(UK,h)}catch(e){}$('umsg').textContent='Unlocked! Tap Start workout.';setTimeout(()=>$('ud').close(),900)}
+ else $('umsg').textContent='That code did not work. Check it, or DM @programmed4speed.'}
+$('uGo').addEventListener('click',tryCode);$('ucode').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
+
 $('pauseBtn').addEventListener('click',pause);
 $('stopBtn').addEventListener('click',()=>stop(false));
 $('skipBtn').addEventListener('click',skip);
 $('testBtn').addEventListener('click',async()=>{ac();try{await ctx.resume()}catch(e){}const t=ctx.currentTime+0.05,r=$('rise').checked;[0,1,2].forEach(k=>snd($('sound').value,t+k*0.5,r?1+0.07*k:1));play({t:'fin'},t+1.5)});
 $('vol').addEventListener('input',()=>{if(master)master.gain.value=+$('vol').value/100;save()});
-['reps','dist','time','every','rest','count','sound','offset','ticks','rise','bg'].forEach(i=>$(i).addEventListener('input',()=>{if(!running){idle();save()}}));
+['reps','dist','time','every','rest','count','sound','ticks','rise'].forEach(i=>$(i).addEventListener('input',()=>{if(!running){idle();save()}}));
 
 $('presets').innerHTML=presets.map((p,i)=>'<button class="chip" type="button" data-i="'+i+'">'+p.n+'</button>').join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||running)return;const v=presets[+b.dataset.i].v;Object.keys(v).forEach(k=>$(k).value=v[k]);idle();save()});
@@ -401,10 +436,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const num=(v,lo,hi,d)=>{v=Number(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
 function cleanW(w){w=w||{};const dist=num(w.dist,10,5000,200);return {reps:Math.round(num(w.reps,1,30,1)),dist,time:num(w.time,1,3600,26),every:num(w.every,1,dist,dist),rest:num(w.rest,0,3600,0),count:num(w.count,0,60,0),offset:0,ticks:false,rise:false}}
 function pick(w){return {reps:w.reps,dist:w.dist,time:w.time,every:w.every,rest:w.rest,count:w.count}}
-function pushP(){
+function pushP(force){
  if(!grp)return;const p={nm:($('gname').value.trim()||(gRole==='run'?'Runner':'Coach')).slice(0,40),role:gRole,st:null};
  if(gRole==='run'){const w=running?plan.w:read();p.st={w:pick(w),t:running?Math.round(getNow()*100)/100:0,run:running,paused:paused,done:!running&&doneFlag,at:Date.now()}}
- grp.presence(p).catch(()=>{});
+ grp.presence(p,force).catch(()=>{});
 }
 function onPeers(ch){
  for(const p of ch.peers){const pr=p.presence||{},nm=typeof pr.nm==='string'?pr.nm.slice(0,40):'Someone',me=p.isMe&&p.sameTab;
@@ -444,19 +479,131 @@ async function joinGroup(){
  let code=$('gcode').value.trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'');code=code.replace(/^[^a-z0-9]+/,'').slice(0,48);
  if(!code){code='track-'+Math.random().toString(36).slice(2,6)}$('gcode').value=code;save();
  gRole=$('grole').value;$('gjoin').disabled=true;setStat('Joining…');
- try{grp=await room.join(code)}catch(e){$('gjoin').disabled=false;setStat(e&&e.code==='not_permitted'?'Groups are not available for your account on this page.':'Could not join right now. Try again in a moment.');return}
+ try{grp=await room.join(code)}catch(e){$('gjoin').disabled=false;setStat('Could not connect right now. Check your signal and try again.');return}
  runners.clear();watchers.clear();grp.onPeers(onPeers,()=>{setStat('Lost the group connection. Leave and join again.')});
  pushP();$('gjoin').disabled=false;$('gjoin').textContent='Leave group';['gcode','grole'].forEach(i=>$(i).disabled=true);
  setStat('In group <b>'+esc(code)+'</b> as '+(gRole==='run'?'a runner':'a coach')+'. Share this code with your group.');renderGroup();
 }
-$('gnew').addEventListener('click',()=>{if(grp)return;$('gcode').value='track-'+Math.random().toString(36).slice(2,6);save()});
+$('gnew').addEventListener('click',()=>{if(grp)return;$('gcode').value='track-'+Math.random().toString(36).slice(2,8);save()});
 $('gjoin').addEventListener('click',joinGroup);
 $('gname').addEventListener('input',()=>{save();pushP()});
 ['gcode','grole'].forEach(i=>$(i).addEventListener('input',save));
 setInterval(()=>{if(grp)renderGroup()},250);
 setInterval(()=>{if(grp&&gRole==='run'&&running&&!paused)pushP()},1000);
-(async()=>{try{room=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){room=null}
- if(room){$('gjoin').disabled=false;setStat('Enter a group code, or tap New to make one.')}else{setStat('Group tracking is coming soon.');['gname','gcode','gnew','grole','gjoin'].forEach(i=>{const e=$(i);if(e)e.disabled=true})}})();
+room=makeRoom();$('gjoin').disabled=false;setStat('Enter a group code, or tap New to make one.');
+
+
+/* ---------- lock-screen workout card + live notification ---------- */
+const LSK='pacebeeper.lockcard';
+let msLast=0,msTimer=null,msUrl=null,ntLast=0,ntKey='',swReg=null;
+const lsOn=()=>{try{return localStorage.getItem(LSK)==='yes'}catch(e){return false}};
+function liveState(){
+ if(!plan)return null;const w=plan.w,now=running?getNow():0;
+ const s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d)||plan.seg[plan.seg.length-1];
+ if(!running)return {ph:doneFlag?'Workout done':'Ready',ck:doneFlag?'Done':fmt(w.time),sub:w.reps+' × '+w.dist+' m at '+fmt(w.time),f:doneFlag?1:0,pg:doneFlag?1:0,k:'idle'};
+ let o;
+ if(s.k==='count')o={ph:'Get ready · rep 1 of '+w.reps,ck:String(Math.max(1,Math.ceil(s.s+s.d-now))),sub:w.dist+' m in '+fmt(w.time),f:0,k:'count'};
+ else if(s.k==='rep'){const e=now-s.s,m=Math.min(w.dist,(Math.floor(e/(w.time*w.every/w.dist))+1)*w.every);o={ph:'Rep '+s.i+' of '+w.reps,ck:fmt(Math.max(0,e)),sub:'Target '+fmt(w.time)+' · next mark '+m+' m',f:Math.min(1,e/w.time),k:'rep'+s.i}}
+ else if(s.k==='rest')o={ph:'Rest · rep '+(s.i+1)+' of '+w.reps+' next',ck:mmss(s.s+s.d-now),sub:'Walk back to the start',f:0,k:'rest'+s.i}
+ else o={ph:'Workout done',ck:'Done',sub:w.reps+' × '+w.dist+' m complete',f:1,k:'done'};
+ if(paused){o.ph='Paused · '+o.ph;o.k+='p'}
+ o.pg=Math.min(1,Math.max(0,now/plan.total));return o;
+}
+function artwork(st){
+ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+ g.fillStyle='#c23b22';g.fillRect(0,0,512,512);
+ g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,512,64);
+ g.fillStyle='#fff';g.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='left';g.fillText('P4S PACE BEEPER',24,43);
+ g.textAlign='right';g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(plan.w.reps+' × '+plan.w.dist+' m',488,43);
+ g.textAlign='center';g.font='600 34px "Barlow Condensed",sans-serif';g.fillText(st.ph.toUpperCase(),256,112);
+ g.font='700 150px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText(st.ck,256,250);
+ // track oval with runner dot
+ const cx=256,cy=355,rx=170,ry=68;g.lineWidth=22;g.strokeStyle='#962a16';g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.stroke();
+ g.lineWidth=2;g.strokeStyle='#fff';g.beginPath();g.ellipse(cx,cy,rx-11,ry-11,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(cx,cy,rx+11,ry+11,0,0,Math.PI*2);g.stroke();
+ g.fillStyle='#3d8a47';g.beginPath();g.ellipse(cx,cy,rx-12,ry-12,0,0,Math.PI*2);g.fill();
+ const D=plan.w.dist;
+ const ang=Math.PI/2+((400-D+D*st.f)%400)/400*Math.PI*2;
+ g.fillStyle='#ffd84a';g.strokeStyle='#1b1715';g.lineWidth=3;g.beginPath();g.arc(cx+rx*Math.cos(ang),cy+ry*Math.sin(ang),13,0,Math.PI*2);g.fill();g.stroke();
+ g.fillStyle='#fff';g.font='700 40px "Barlow Condensed",sans-serif';g.fillText(plan.w.dist+' m',256,cy+14);g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(st.sub,256,466);
+ // workout progress
+ g.fillStyle='rgba(0,0,0,.25)';g.fillRect(24,484,464,12);g.fillStyle='#ffd84a';g.fillRect(24,484,464*st.pg,12);
+ return new Promise(r=>c.toBlob(b=>r(b?URL.createObjectURL(b):null),'image/png'));
+}
+async function msUpdate(force){
+ if(!('mediaSession' in navigator)||!plan)return;
+ if(!force&&Date.now()-msLast<1000)return;msLast=Date.now();
+ const st=liveState();if(!st)return;
+ try{navigator.mediaSession.playbackState=running?(paused?'paused':'playing'):'none'}catch(e){}
+ if(!lsOn()){try{navigator.mediaSession.metadata=new MediaMetadata({title:'P4S Pace Beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}notify(st,force);return}
+ const url=await artwork(st);
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:st.ph+' · '+st.ck,artist:st.sub,album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
+ if(msUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(msUrl),3000);msUrl=url;
+ notify(st,force);
+}
+function msPos(){if(mode!=='track'||!('mediaSession' in navigator))return;try{const d=aud.duration;if(isFinite(d)&&d>0)navigator.mediaSession.setPositionState({duration:d,position:Math.min(d,aud.currentTime),playbackRate:1})}catch(e){}}
+function msStart(){
+ if('mediaSession' in navigator){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+  h('play',()=>{if(running&&paused)start()});h('pause',pause);h('stop',()=>stop(false));h('nexttrack',skip);
+  ['seekbackward','seekforward','seekto','previoustrack'].forEach(a=>h(a,null))}
+ msPos();msUpdate(true);clearInterval(msTimer);msTimer=setInterval(()=>{if(running)msUpdate(false)},1000);
+}
+function msEnd(){clearInterval(msTimer);msTimer=null;if(doneFlag){msUpdate(true)}else{try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}closeNote()}}
+/* live notification (Android and installed web apps): one silent card that updates in place */
+async function getSW(){if(swReg)return swReg;if(!('serviceWorker' in navigator))return null;try{swReg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){swReg=null}return swReg}
+async function notify(st,force){
+ if(!lsOn()||!('Notification' in window)||Notification.permission!=='granted')return;
+ const key=st.k,slow=st.k.startsWith('rest')?5000:15000;
+ if(!force&&key===ntKey&&Date.now()-ntLast<slow)return;ntKey=key;ntLast=Date.now();
+ const r=await getSW();if(!r)return;
+ try{await r.showNotification(st.ph+' · '+st.ck,{body:st.sub+' · '+plan.w.reps+' × '+plan.w.dist+' m',tag:'p4s-workout',renotify:false,silent:true,requireInteraction:true,icon:'https://programmed4speed-cpu.github.io/icon-192.png',badge:'https://programmed4speed-cpu.github.io/icon-192.png'})}catch(e){}
+}
+async function closeNote(){try{const r=await getSW();if(!r)return;(await r.getNotifications({tag:'p4s-workout'})).forEach(n=>n.close())}catch(e){}}
+/* ask once per start until accepted */
+function askLock(){
+ const d=$('lsd');if(!d||lsOn()||running||typeof d.showModal!=='function')return false;
+ try{if(sessionStorage.getItem('pb.asked')==='1')return false;sessionStorage.setItem('pb.asked','1')}catch(e){}
+ d.showModal();return true;
+}
+$('lsYes').addEventListener('click',async()=>{try{localStorage.setItem(LSK,'yes')}catch(e){}$('lsd').close();$('lsChk').checked=true;
+ const go=start();
+ if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission();getSW()}catch(e){}}
+ await go;
+});
+$('lsNo').addEventListener('click',()=>{try{localStorage.setItem(LSK,'no')}catch(e){}$('lsd').close();start()});
+$('lsChk').checked=lsOn();
+$('lsChk').addEventListener('change',async()=>{try{localStorage.setItem(LSK,$('lsChk').checked?'yes':'no')}catch(e){}
+ if($('lsChk').checked&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission();getSW()}catch(e){}}
+ if(running)msUpdate(true)});
+if(lsOn()&&'Notification' in window&&Notification.permission==='granted')getSW();
+
+/* ---------- group relay (works on any website) ---------- */
+const RELAY='https://ntfy.sh/';
+function makeRoom(){return {join:code=>new Promise((res,rej)=>{
+ const topic='p4spb-'+code;let me;try{me=sessionStorage.getItem('pb.me')}catch(e){}if(!me){me=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('pb.me',me)}catch(e){}}
+ const peers=new Map();let cb=null,onErr=null,last='',lastAt=0,pend=null,opened=false,sweep=null;
+ const es=new EventSource(RELAY+topic+'/sse?since=10m');
+ const emit=(ch,left)=>{cb&&cb({peers:ch,left})};
+ es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.event!=='message')return;let d;try{d=JSON.parse(m.message)}catch(x){return}
+  if(!d||typeof d.id!=='string'||d.id.length>20)return;
+  if(d.left){peers.delete(d.id);emit([],[{peer:d.id}]);return}
+  const age=Date.now()/1000-(+m.time||0),rx=age>3?(+m.time||0)*1000:Date.now();
+  const prev=peers.get(d.id);if(prev&&prev.updatedAt>rx)return;
+  const p={peer:d.id,presence:d.p,isMe:d.id===me,sameTab:d.id===me,updatedAt:rx};peers.set(d.id,p);emit([p],[])};
+ es.onopen=()=>{if(!opened){opened=true;res(api)}};
+ es.onerror=()=>{if(!opened){es.close();rej(new Error('relay'))}else if(es.readyState===2&&onErr)onErr()};
+ setTimeout(()=>{if(!opened){opened=true;res(api)}},6000);
+ function send(body){return fetch(RELAY+topic,{method:'POST',body:JSON.stringify(body)})}
+ const api={
+  presence(p,force){const sig=JSON.stringify(Object.assign({},p,{st:p.st?Object.assign({},p.st,{t:0,at:0}):null}));
+   const hb=(p.st&&p.st.run&&!p.st.paused)?25000:50000,now=Date.now();
+   if(!force&&sig===last&&now-lastAt<hb)return Promise.resolve();
+   if(!force&&sig!==last&&now-lastAt<2500){clearTimeout(pend);pend=setTimeout(()=>api.presence(p,true),2600);return Promise.resolve()}
+   last=sig;lastAt=now;clearTimeout(pend);return send({id:me,p,ts:now})},
+  onPeers(f,e){cb=f;onErr=e;emit([...peers.values()],[])},
+  async leave(){clearInterval(sweep);clearTimeout(pend);es.close();try{await send({id:me,left:true})}catch(e){}}
+ };
+ sweep=setInterval(()=>{const gone=[];for(const [k,p] of peers)if(!p.isMe&&Date.now()-p.updatedAt>80000){peers.delete(k);gone.push({peer:k})}if(gone.length)emit([],gone)},10000);
+})}}
 
 load();idle();calc();ui();
 }
