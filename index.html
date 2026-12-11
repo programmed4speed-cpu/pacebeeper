@@ -35,6 +35,8 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .wip{margin-top:6px!important;font-size:14px}
 .lsd{max-width:440px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}.lsd label{display:block;margin-top:6px;font-weight:600}.freebox{background:var(--hi);color:#1b1715;border-radius:14px;padding:14px 16px;margin:6px 0 12px}.freebox b{display:block;font-family:"Barlow Condensed";font-size:26px;line-height:1.1}.freebox span b{display:inline;font-family:inherit;font-size:inherit}.freebox span{display:block;font-size:15px;margin:4px 0 10px}.freebox a{display:inline-block;background:#1b1715;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none}
 .freecta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--hi);color:#1b1715;border-radius:14px;padding:12px 16px;margin-top:12px;max-width:720px}.freecta b{font-family:"Barlow Condensed";font-size:24px}.freecta a{background:#1b1715;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none}
+.cust{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.cust summary{cursor:pointer;font-family:"Barlow Condensed";font-weight:700;font-size:22px}.crow{margin:10px 0}.clab{font-weight:600;font-size:15px}.sws{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.sw.on{border-color:var(--ink)}.small2{font-size:13px;color:var(--mut);margin:8px 0 0}
+.run.huge .clock{font-size:clamp(130px,30vw,280px)}.run.notrack .trk,.run.notrack .legend{display:none}
 .ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo{background:var(--red);color:#fff}
 .lsd .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}#lsYes{background:var(--red);color:#fff}.lsd::backdrop{background:rgba(0,0,0,.55)}.lsd h2{font-size:30px;margin-bottom:8px}.lsd p{margin:0 0 10px}.lsd .small{font-size:14px;color:var(--mut)}.lsb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.lsb .btn{flex:1}
 .p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
@@ -149,6 +151,21 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
       <label class="chk"><input id="awake" type="checkbox" checked> Keep my screen awake while this page is open</label>
     </fieldset>
     <p class="sum" id="sum"></p>
+    <details class="cust" id="cust"><summary>Customize</summary>
+      <div class="crow"><span class="clab">Panel color</span><div class="sws" id="sws"><button type="button" class="sw" data-c="#c23b22" style="background:#c23b22" aria-label="Track red" title="Track red"></button><button type="button" class="sw" data-c="#1f4fa3" style="background:#1f4fa3" aria-label="Navy" title="Navy"></button><button type="button" class="sw" data-c="#1c1c21" style="background:#1c1c21" aria-label="Black" title="Black"></button><button type="button" class="sw" data-c="#1f7a45" style="background:#1f7a45" aria-label="Forest" title="Forest"></button><button type="button" class="sw" data-c="#6b3fb3" style="background:#6b3fb3" aria-label="Purple" title="Purple"></button><button type="button" class="sw" data-c="#c2306f" style="background:#c2306f" aria-label="Pink" title="Pink"></button><button type="button" class="sw" data-c="#d0601a" style="background:#d0601a" aria-label="Orange" title="Orange"></button><button type="button" class="sw" data-c="#127a7a" style="background:#127a7a" aria-label="Teal" title="Teal"></button></div></div>
+      <div class="grid">
+        <label>Look<select id="pTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Clock size<select id="pClock"><option value="normal">Normal</option><option value="huge">Huge</option></select></label>
+      </div>
+      <label class="chk"><input id="pTrack" type="checkbox" checked> Show the track picture (turn off for a smaller screen)</label>
+      <p class="clab" style="margin:14px 0 4px">On the lock screen, show:</p>
+      <label class="chk"><input id="pLsPhase" type="checkbox" checked> Rep or rest, and which rep</label>
+      <label class="chk"><input id="pLsClock" type="checkbox" checked> The clock</label>
+      <label class="chk"><input id="pLsPct" type="checkbox" checked> Workout % done</label>
+      <label class="chk"><input id="pLsNext" type="checkbox" checked> Target time and next mark</label>
+      <label class="chk"><input id="pLsLeft" type="checkbox"> Time left in the whole workout</label>
+      <p class="small2">These save on this phone.</p>
+    </details>
   </div>
 </div></section>
 
@@ -572,7 +589,7 @@ function liveState(){
 }
 function artwork(st){
  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
- g.fillStyle='#c23b22';g.fillRect(0,0,512,512);
+ g.fillStyle=prefs.color;g.fillRect(0,0,512,512);
  g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,512,64);
  g.fillStyle='#fff';g.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='left';g.fillText('P4S PACE BEEPER',24,43);
  g.textAlign='right';g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(plan.w.reps+' × '+plan.w.dist+' m',488,43);
@@ -597,7 +614,8 @@ async function msUpdate(force){
  try{navigator.mediaSession.playbackState=running?(paused?'paused':'playing'):'none'}catch(e){}
  if(!lsOn()){try{navigator.mediaSession.metadata=new MediaMetadata({title:'P4S Pace Beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}notify(st,force);return}
  const url=await artwork(st);
- try{navigator.mediaSession.metadata=new MediaMetadata({title:st.ph+' · '+st.ck+' · '+Math.floor(st.pg*100)+'%',artist:st.sub,album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
+ const left=running&&plan?mmss(plan.total-getNow())+' left':'';const tp=[prefs.lsPhase?st.ph:'',prefs.lsClock?st.ck:''].filter(Boolean),ap=[prefs.lsPct?Math.floor(st.pg*100)+'% done':'',prefs.lsNext?st.sub:'',prefs.lsLeft?left:''].filter(Boolean);
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:tp.join(' · ')||'P4S Pace Beeper',artist:ap.join(' · '),album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
  if(msUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(msUrl),3000);msUrl=url;
  notify(st,force);
 }
@@ -616,7 +634,8 @@ async function notify(st,force){
  const key=st.k,slow=st.k.startsWith('rest')?5000:15000;
  if(!force&&key===ntKey&&Date.now()-ntLast<slow)return;ntKey=key;ntLast=Date.now();
  const r=await getSW();if(!r)return;
- try{await r.showNotification(st.ph+' · '+st.ck,{body:st.sub+' · '+plan.w.reps+' × '+plan.w.dist+' m',tag:'p4s-workout',renotify:false,silent:true,requireInteraction:true,icon:'https://programmed4speed-cpu.github.io/icon-192.png',badge:'https://programmed4speed-cpu.github.io/icon-192.png'})}catch(e){}
+ const left=running&&plan?mmss(plan.total-getNow())+' left':'';const tp=[prefs.lsPhase?st.ph:'',prefs.lsClock?st.ck:''].filter(Boolean),ap=[prefs.lsPct?Math.floor(st.pg*100)+'% done':'',prefs.lsNext?st.sub:'',prefs.lsLeft?left:''].filter(Boolean);
+ try{await r.showNotification(tp.join(' · ')||'P4S Pace Beeper',{body:ap.join(' · ')||(plan.w.reps+' × '+plan.w.dist+' m'),tag:'p4s-workout',renotify:false,silent:true,requireInteraction:true,icon:'https://programmed4speed-cpu.github.io/icon-192.png',badge:'https://programmed4speed-cpu.github.io/icon-192.png'})}catch(e){}
 }
 async function closeNote(){try{const r=await getSW();if(!r)return;(await r.getNotifications({tag:'p4s-workout'})).forEach(n=>n.close())}catch(e){}}
 /* ask once per start until accepted */
@@ -668,6 +687,25 @@ function makeRoom(){return {join:code=>new Promise((res,rej)=>{
  sweep=setInterval(()=>{const gone=[];for(const [k,p] of peers)if(!p.isMe&&Date.now()-p.updatedAt>80000){peers.delete(k);gone.push({peer:k})}if(gone.length)emit([],gone)},10000);
 })}}
 
+/* ---------- customize ---------- */
+const PK='pacebeeper.prefs';const PD={color:'#c23b22',theme:'auto',clock:'normal',track:true,lsPhase:true,lsClock:true,lsPct:true,lsNext:true,lsLeft:false};
+let prefs=Object.assign({},PD);try{Object.assign(prefs,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+function shade(h,f){const n=parseInt(h.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function applyPrefs(){const r=document.documentElement;if(!/^#[0-9a-f]{6}$/i.test(prefs.color))prefs.color=PD.color;
+ r.style.setProperty('--red',prefs.color);r.style.setProperty('--red2',shade(prefs.color,.82));
+ if(prefs.theme==='auto')delete r.dataset.theme;else r.dataset.theme=prefs.theme;
+ const run=document.querySelector('.run');run.classList.toggle('huge',prefs.clock==='huge');run.classList.toggle('notrack',!prefs.track);
+ document.querySelectorAll('#sws .sw').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===prefs.color.toLowerCase()));
+ $('pTheme').value=prefs.theme;$('pClock').value=prefs.clock;$('pTrack').checked=prefs.track;
+ [['pLsPhase','lsPhase'],['pLsClock','lsClock'],['pLsPct','lsPct'],['pLsNext','lsNext'],['pLsLeft','lsLeft']].forEach(([i,k])=>$(i).checked=!!prefs[k]);
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=prefs.color}
+function savePrefs(){try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}applyPrefs();if(running)msUpdate(true)}
+$('sws').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;prefs.color=b.dataset.c;savePrefs()});
+$('pTheme').addEventListener('change',()=>{prefs.theme=$('pTheme').value;savePrefs()});
+$('pClock').addEventListener('change',()=>{prefs.clock=$('pClock').value;savePrefs()});
+$('pTrack').addEventListener('change',()=>{prefs.track=$('pTrack').checked;savePrefs()});
+[['pLsPhase','lsPhase'],['pLsClock','lsClock'],['pLsPct','lsPct'],['pLsNext','lsNext'],['pLsLeft','lsLeft']].forEach(([i,k])=>$(i).addEventListener('change',()=>{prefs[k]=$(i).checked;savePrefs()}));
+applyPrefs();
 load();idle();calc();ui();
 }
 </script>
