@@ -594,7 +594,7 @@ function artwork(st){
  g.fillStyle='#fff';g.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='left';g.fillText('P4S PACE BEEPER',24,43);
  g.textAlign='right';g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(plan.w.reps+' × '+plan.w.dist+' m',488,43);
  g.textAlign='center';g.font='600 34px "Barlow Condensed",sans-serif';g.fillText(st.ph.toUpperCase(),256,112);
- g.font='700 150px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText(st.ck,256,250);
+ const big=st.k.startsWith('rep')?fmt(plan.w.time):st.k.startsWith('rest')?'REST':st.k.startsWith('count')?'GET SET':st.k.startsWith('done')?'DONE':'READY';g.font='700 '+(big.length>5?110:150)+'px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText(big,256,250);if(st.k.startsWith('rep')){g.font='600 26px "Barlow Condensed",sans-serif';g.fillText('TARGET',256,150)}
  // track oval with runner dot
  const cx=256,cy=355,rx=170,ry=68;g.lineWidth=22;g.strokeStyle='#962a16';g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.stroke();
  g.lineWidth=2;g.strokeStyle='#fff';g.beginPath();g.ellipse(cx,cy,rx-11,ry-11,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(cx,cy,rx+11,ry+11,0,0,Math.PI*2);g.stroke();
@@ -607,16 +607,18 @@ function artwork(st){
  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(24,486,464,12);g.fillStyle='#ffd84a';g.fillRect(24,486,464*st.pg,12);
  return new Promise(r=>c.toBlob(b=>r(b?URL.createObjectURL(b):null),'image/png'));
 }
+let msArtKey='',msArtUrl=null,msText='';
 async function msUpdate(force){
  if(!('mediaSession' in navigator)||!plan)return;
  if(!force&&Date.now()-msLast<1000)return;msLast=Date.now();
  const st=liveState();if(!st)return;
- try{navigator.mediaSession.playbackState=running?(paused?'paused':'playing'):'none'}catch(e){}
- if(!lsOn()){try{navigator.mediaSession.metadata=new MediaMetadata({title:'P4S Pace Beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}notify(st,force);return}
- const url=await artwork(st);
+ const ps=running?(paused?'paused':'playing'):'none';try{if(navigator.mediaSession.playbackState!==ps)navigator.mediaSession.playbackState=ps}catch(e){}
+ if(!lsOn()){if(msText!=='basic'){msText='basic';try{navigator.mediaSession.metadata=new MediaMetadata({title:'P4S Pace Beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}}notify(st,force);return}
+ const ak=st.k+'|'+prefs.color;
+ if(ak!==msArtKey||!msArtUrl){const u=await artwork(st);if(u){const old=msArtUrl;msArtUrl=u;msArtKey=ak;if(old)setTimeout(()=>URL.revokeObjectURL(old),20000)}}
  const left=running&&plan?mmss(plan.total-getNow())+' left':'';const tp=[prefs.lsPhase?st.ph:'',prefs.lsClock?st.ck:''].filter(Boolean),ap=[prefs.lsPct?Math.floor(st.pg*100)+'% done':'',prefs.lsNext?st.sub:'',prefs.lsLeft?left:''].filter(Boolean);
- try{navigator.mediaSession.metadata=new MediaMetadata({title:tp.join(' · ')||'P4S Pace Beeper',artist:ap.join(' · '),album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
- if(msUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(msUrl),3000);msUrl=url;
+ const title=tp.join(' · ')||'P4S Pace Beeper',artist=ap.join(' · '),txt=title+'|'+artist+'|'+msArtKey;
+ if(force||txt!==msText){msText=txt;try{navigator.mediaSession.metadata=new MediaMetadata({title,artist,album:'P4S Pace Beeper',artwork:msArtUrl?[{src:msArtUrl,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}}
  notify(st,force);
 }
 function msPos(){if(mode!=='track'||!('mediaSession' in navigator))return;try{const d=aud.duration;if(isFinite(d)&&d>0)navigator.mediaSession.setPositionState({duration:d,position:Math.min(d,aud.currentTime),playbackRate:1})}catch(e){}}
@@ -626,7 +628,7 @@ function msStart(){
   ['seekbackward','seekforward','seekto','previoustrack'].forEach(a=>h(a,null))}
  msPos();msUpdate(true);clearInterval(msTimer);msTimer=setInterval(()=>{if(running)msUpdate(false)},1000);
 }
-function msEnd(){clearInterval(msTimer);msTimer=null;const clear=()=>{try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}closeNote()};if(doneFlag){msUpdate(true);setTimeout(()=>{if(!running)clear()},2600)}else clear()}
+function msEnd(){clearInterval(msTimer);msTimer=null;msText='';msArtKey='';const clear=()=>{try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}closeNote()};if(doneFlag){msUpdate(true);setTimeout(()=>{if(!running)clear()},2600)}else clear()}
 /* live notification (Android and installed web apps): one silent card that updates in place */
 async function getSW(){if(swReg)return swReg;if(!('serviceWorker' in navigator))return null;try{swReg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){swReg=null}return swReg}
 async function notify(st,force){
