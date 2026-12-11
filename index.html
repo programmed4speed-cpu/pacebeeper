@@ -33,7 +33,7 @@ header h1{font-size:clamp(34px,5vw,48px)}
 header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .beta{display:inline-block;vertical-align:middle;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:var(--hi);color:#1b1715;border-radius:999px;padding:3px 12px;margin-left:6px}
 .wip{margin-top:6px!important;font-size:14px}
-.lsd{max-width:440px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}.lsd{position:relative}.lsd label{display:block;margin-top:6px;font-weight:600}.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo{background:var(--red);color:#fff}
+.lsd{max-width:440px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}.lsd label{display:block;margin-top:6px;font-weight:600}.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo{background:var(--red);color:#fff}
 .lsd .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}#lsYes{background:var(--red);color:#fff}.lsd::backdrop{background:rgba(0,0,0,.55)}.lsd h2{font-size:30px;margin-bottom:8px}.lsd p{margin:0 0 10px}.lsd .small{font-size:14px;color:var(--mut)}.lsb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.lsb .btn{flex:1}
 .p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
 .p4s:hover{text-decoration:underline}
@@ -52,7 +52,8 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:6px;position:relative}
 .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--hi);vertical-align:middle;margin-right:6px}
 .legend i.s{width:5px;height:14px}
-.prog{height:6px;background:rgba(0,0,0,.25);border-radius:6px;margin-top:18px;overflow:hidden;position:relative}
+.proghd{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-family:"Barlow Condensed";font-weight:600;font-size:18px;position:relative}.proghd b{font-size:26px;font-variant-numeric:tabular-nums}
+.prog{height:12px;background:rgba(0,0,0,.25);border-radius:6px;margin-top:6px;overflow:hidden;position:relative}
 .prog i{display:block;height:100%;width:0;background:#fff}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative}
 .btn{min-height:52px;padding:0 22px;border-radius:12px;border:0;cursor:pointer;font-family:"Barlow Condensed";font-weight:700;font-size:22px;letter-spacing:.02em}
@@ -65,7 +66,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
   <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
   <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
   <p>Build your workout, hit start, and run to the beeps. A countdown starts the first rep, rest runs on its own, and the next rep starts right after.</p>
-  <p class="wip">Still a work in progress. New features are coming, and feedback is welcome in our DMs. Unlock it once for $2.99.</p>
+  <p class="wip">Still a work in progress. New features are coming, and feedback is welcome in our DMs. Unlock it once for $2.99, and the first couple of users get it free with a code from our DMs.</p>
 </div></header>
 
 <section class="band"><div class="wrap main">
@@ -75,6 +76,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
     <div class="sub" id="sub">Beep every 6.50 s</div>
     <div class="trk"><svg id="trk" viewBox="-104 -62 208 124" role="img" aria-label="Track showing where the rep starts, each beep mark, and the finish"></svg></div>
     <div class="legend"><span><i></i>Your rep</span><span><i class="s"></i>Start</span><span>White ticks are the beep marks</span></div>
+    <div class="proghd"><span>Workout progress</span><b id="pct">0%</b></div>
     <div class="prog"><i id="prog"></i></div>
     <div class="ctrl">
       <button class="btn go" id="startBtn">Start workout</button>
@@ -87,7 +89,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
     <dialog id="ud" class="lsd" aria-labelledby="udT">
       <h2 id="udT">Unlock the P4S Pace Beeper</h2>
       <p><b>$2.99, one time.</b> You get every feature, plus all updates while it's in beta.</p>
-      <p class="small">First users get it free: DM <b>@programmed4speed</b> on Instagram for a free code.</p>
+      <p class="small"><b>The first couple of users get it FREE.</b> DM <b>@programmed4speed</b> on Instagram for your free code.</p>
       <label>Unlock code<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
       <p class="small" id="umsg" role="status"></p>
       <div class="lsb"><button class="btn" id="uGo" type="button">Unlock</button><a class="btn ghost ubuy" id="uBuy" href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Buy for $2.99</a></div>
@@ -128,7 +130,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
         <label>Distance (m)<input id="dist" type="number" inputmode="numeric" min="10" max="5000" value="200"></label>
         <label>Target time<input id="time" type="text" inputmode="decimal" value="26" placeholder="26 or 1:05.0"></label>
         <label>Beep every (m)<input id="every" type="number" inputmode="numeric" min="5" max="1000" value="50"></label>
-        <label>Rest<input id="rest" type="text" inputmode="decimal" value="5:00" placeholder="5:00"></label>
+        <label>Rest (minutes)<input id="rest" type="text" inputmode="decimal" value="5" placeholder="5 or 2:30"></label>
         <label>Countdown<select id="count"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
       </div>
       <div class="row2">
@@ -141,6 +143,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
       <label class="chk"><input id="ticks" type="checkbox" checked> Soft ticks just before each beep</label>
       <label class="chk"><input id="rise" type="checkbox" checked> Beeps rise in pitch through the rep</label>
       <label class="chk"><input id="lsChk" type="checkbox"> Show the live workout card on my lock screen</label>
+      <label class="chk"><input id="awake" type="checkbox" checked> Keep my screen awake while this page is open</label>
     </fieldset>
     <p class="sum" id="sum"></p>
   </div>
@@ -220,15 +223,16 @@ tr.top td{background:color-mix(in srgb,var(--red) 10%,transparent)}
 {
 const $=id=>document.getElementById(id);
 const KEY='pacebeeper.v1';
-const ids=['reps','dist','time','every','rest','count','sound','vol','ticks','rise','race','goal','repd','gname','gcode','grole'];
+const ids=['reps','dist','time','every','rest','count','sound','vol','ticks','rise','awake','race','goal','repd','gname','gcode','grole'];
 const presets=[
- {n:'4×200 @ 26, 5:00',v:{reps:4,dist:200,time:'26',every:50,rest:'5:00'}},
- {n:'6×150 @ 18.5, 3:00',v:{reps:6,dist:150,time:'18.5',every:50,rest:'3:00'}},
- {n:'3×300 @ 40, 8:00',v:{reps:3,dist:300,time:'40',every:50,rest:'8:00'}},
- {n:'8×100 @ 13, 2:00',v:{reps:8,dist:100,time:'13',every:25,rest:'2:00'}},
- {n:'2×400 @ 58, 10:00',v:{reps:2,dist:400,time:'58',every:100,rest:'10:00'}}
+ {n:'4×200 @ 26, 5:00',v:{reps:4,dist:200,time:'26',every:50,rest:'5'}},
+ {n:'6×150 @ 18.5, 3:00',v:{reps:6,dist:150,time:'18.5',every:50,rest:'3'}},
+ {n:'3×300 @ 40, 8:00',v:{reps:3,dist:300,time:'40',every:50,rest:'8'}},
+ {n:'8×100 @ 13, 2:00',v:{reps:8,dist:100,time:'13',every:25,rest:'2'}},
+ {n:'2×400 @ 58, 10:00',v:{reps:2,dist:400,time:'58',every:100,rest:'10'}}
 ];
 function parseT(s){s=String(s).trim();if(!s)return NaN;const p=s.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)}
+function parseRest(s){s=String(s).trim();if(!s)return 0;if(s.includes(':'))return parseT(s);const m=Number(s);return isFinite(m)?m*60:NaN}
 function fmt(s){if(!isFinite(s))return '–';if(s<60)return s.toFixed(1);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
 function fmt2(s){if(!isFinite(s))return '–';if(s<60)return s.toFixed(2);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(2)}
 function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -238,7 +242,7 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)
 
 function read(){
  const w={reps:Math.max(1,Math.round(+$('reps').value||1)),dist:Math.max(1,+$('dist').value||200),time:parseT($('time').value),every:Math.max(1,+$('every').value||50),
-  rest:parseT($('rest').value),count:+$('count').value,sound:$('sound').value,offset:0,ticks:$('ticks').checked,rise:$('rise').checked};
+  rest:parseRest($('rest').value),count:+$('count').value,sound:$('sound').value,offset:0,ticks:$('ticks').checked,rise:$('rise').checked};
  if(!(w.time>0))w.time=26; if(!(w.rest>=0))w.rest=0; if(w.every>w.dist)w.every=w.dist; return w;
 }
 
@@ -345,13 +349,18 @@ function idle(){
  $('phase').textContent='Ready';$('repTag').textContent=w.reps+' × '+w.dist+' m';
  $('clock').textContent=fmt(w.time);$('sub').textContent='Beep every '+gap.toFixed(2)+' s';
  $('sum').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' with '+mmss(w.rest)+' rest. Beep every '+w.every+' m ('+gap.toFixed(2)+' s), '+p.n+' beeps per rep. About '+mmss(p.total)+' total including the countdown.';
- drawTrack(w);$('prog').style.width='0';
+ drawTrack(w);$('prog').style.width='0';$('pct').textContent='0%';
 }
 function ui(){
  $('startBtn').textContent=running?(paused?'Resume':'Running'):'Start workout';
  $('startBtn').disabled=running&&!paused;$('pauseBtn').disabled=!running||paused;$('stopBtn').disabled=!running;$('fs').disabled=running;
 }
-async function wake(){try{if(navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}}
+async function wake(){if(lock&&!lock.released)return;try{if(navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null});return}}catch(e){lock=null}nsVid()}
+let nsv=null;function nsVid(){try{if(!nsv){nsv=document.createElement('video');nsv.setAttribute('playsinline','');nsv.muted=true;nsv.loop=true;nsv.setAttribute('aria-hidden','true');nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0';nsv.src='data:video/mp4;base64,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bmdlPTI0IGNocm9tYV9tZT0xIHRyZWxsaXM9MiA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tMiB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9OCBiX3B5cmFtaWQ9MiBiX2FkYXB0PTIgYl9iaWFzPTAgZGlyZWN0PTMgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NjAgcmM9Y3JmIG1idHJlZT0xIGNyZj01MS4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAADWWIgQAb//0Y7wKTcBkBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAhBmggtiI++gAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH';document.body.appendChild(nsv)}nsv.play().catch(()=>{})}catch(e){}}
+function nsStop(){try{nsv&&nsv.pause()}catch(e){}}
+function keepAwake(){if($('awake').checked||running)wake()}
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,keepAwake,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 function sched(){
  if(!running||paused)return;const now=ctx.currentTime-t0;
  while(idx<plan.ev.length&&plan.ev[idx].at<now+0.2){const e=plan.ev[idx++];if(e.at>=now-0.03)play(e,t0+e.at)}
@@ -363,8 +372,8 @@ function frame(){
  else if(s.k==='rep'){const e=now-s.s,m=Math.min(w.dist,(Math.floor(e/(w.time*w.every/w.dist))+1)*w.every);
   $('phase').textContent='Rep '+s.i+' of '+w.reps;$('clock').textContent=fmt(Math.max(0,e));$('sub').textContent='Target '+fmt(w.time)+'. Next mark '+m+' m';setRunner(Math.min(1,e/w.time));setSub('Rep '+s.i+' of '+w.reps)}
  else if(s.k==='rest'){$('phase').textContent='Rest';$('clock').textContent=mmss(s.s+s.d-now);$('sub').textContent='Next: rep '+(s.i+1)+' of '+w.reps+'. Walk back to the start';setRunner(0);setSub('Rest, then rep '+(s.i+1))}
- else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';doneFlag=true;stop(true);return}
- $('prog').style.width=Math.min(100,now/plan.total*100)+'%';
+ else{$('phase').textContent='Workout done';$('clock').textContent='Done';$('sub').textContent=w.reps+' × '+w.dist+' m at '+fmt(w.time)+' complete';setRunner(1);setSub('Workout done');$('prog').style.width='100%';$('pct').textContent='100%';doneFlag=true;stop(true);return}
+ $('prog').style.width=Math.min(100,now/plan.total*100)+'%';$('pct').textContent=Math.min(100,Math.floor(now/plan.total*100))+'%';
  msUpdate(false);
  raf=requestAnimationFrame(frame);
 }
@@ -385,7 +394,7 @@ async function start(){
 }
 function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP();msPos();msUpdate(true)}
 function silence(){if(master){master.disconnect();master=null}ac()}
-function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}try{lock&&lock.release()}catch(e){}lock=null;try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP();msEnd()}
+function stop(done){running=false;paused=false;clearInterval(timer);cancelAnimationFrame(raf);if(mode==='track')freeAudio();if(!done){silence();idle()}if(!$('awake').checked){try{lock&&lock.release()}catch(e){}lock=null}try{ctx&&ctx.resume()}catch(e){}mode='live';ui();pushP();msEnd()}
 function skip(){
  if(!running||paused)return;const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);
  if(!s||s.k!=='rest'||s.s+s.d-now<=5)return;const jump=(s.s+s.d-5)-now;
@@ -525,9 +534,9 @@ function artwork(st){
  const D=plan.w.dist;
  const ang=Math.PI/2+((400-D+D*st.f)%400)/400*Math.PI*2;
  g.fillStyle='#ffd84a';g.strokeStyle='#1b1715';g.lineWidth=3;g.beginPath();g.arc(cx+rx*Math.cos(ang),cy+ry*Math.sin(ang),13,0,Math.PI*2);g.fill();g.stroke();
- g.fillStyle='#fff';g.font='700 40px "Barlow Condensed",sans-serif';g.fillText(plan.w.dist+' m',256,cy+14);g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(st.sub,256,466);
+ g.fillStyle='#fff';g.font='700 40px "Barlow Condensed",sans-serif';g.fillText(plan.w.dist+' m',256,cy+14);g.font='600 26px "Barlow Condensed",sans-serif';g.fillText(st.sub,256,440);g.textAlign='left';g.font='600 22px "Barlow Condensed",sans-serif';g.fillText('WORKOUT',24,476);g.textAlign='right';g.font='700 24px "Barlow Condensed",sans-serif';g.fillText(Math.floor(st.pg*100)+'%',488,477);g.textAlign='center';
  // workout progress
- g.fillStyle='rgba(0,0,0,.25)';g.fillRect(24,484,464,12);g.fillStyle='#ffd84a';g.fillRect(24,484,464*st.pg,12);
+ g.fillStyle='rgba(0,0,0,.25)';g.fillRect(24,486,464,12);g.fillStyle='#ffd84a';g.fillRect(24,486,464*st.pg,12);
  return new Promise(r=>c.toBlob(b=>r(b?URL.createObjectURL(b):null),'image/png'));
 }
 async function msUpdate(force){
@@ -537,7 +546,7 @@ async function msUpdate(force){
  try{navigator.mediaSession.playbackState=running?(paused?'paused':'playing'):'none'}catch(e){}
  if(!lsOn()){try{navigator.mediaSession.metadata=new MediaMetadata({title:'P4S Pace Beeper',artist:plan.w.reps+' × '+plan.w.dist+' m at '+fmt(plan.w.time)})}catch(e){}notify(st,force);return}
  const url=await artwork(st);
- try{navigator.mediaSession.metadata=new MediaMetadata({title:st.ph+' · '+st.ck,artist:st.sub,album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:st.ph+' · '+st.ck+' · '+Math.floor(st.pg*100)+'%',artist:st.sub,album:'P4S Pace Beeper',artwork:url?[{src:url,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}
  if(msUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(msUrl),3000);msUrl=url;
  notify(st,force);
 }
@@ -572,6 +581,7 @@ $('lsYes').addEventListener('click',async()=>{try{localStorage.setItem(LSK,'yes'
 });
 $('lsNo').addEventListener('click',()=>{try{localStorage.setItem(LSK,'no')}catch(e){}$('lsd').close();start()});
 $('lsChk').checked=lsOn();
+$('awake').addEventListener('change',()=>{save();if($('awake').checked)wake();else if(!running){try{lock&&lock.release()}catch(e){}lock=null;nsStop()}});
 $('lsChk').addEventListener('change',async()=>{try{localStorage.setItem(LSK,$('lsChk').checked?'yes':'no')}catch(e){}
  if($('lsChk').checked&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission();getSW()}catch(e){}}
  if(running)msUpdate(true)});
