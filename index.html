@@ -80,15 +80,15 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .btn:disabled{opacity:.4;cursor:default}
 .note{font-size:14px;opacity:.85;margin:14px 0 0;position:relative}
 </style>
-<header class="band"><div class="wrap">
+<header class="band hdr"><div class="wrap">
   <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
   <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
-  <p>Build your workout, hit start, and run to the beeps. A countdown starts the first rep, rest runs on its own, and the next rep starts right after.</p>
-  <p class="wip">Still a work in progress. New features are coming, and feedback is welcome in our DMs.</p>
-  <div class="freecta"><b>FREE for the first users</b><span>DM @programmed4speed for a free code, or buy it once for $2.99 and keep it forever.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Get my free code</a></div>
+  <p class="lede">Set your workout, press start, and run to the beeps. Countdown, splits and rest are handled for you.</p>
+  <div class="offer" id="offer"><span id="offerTxt"><b>Your first workout is free.</b> After that it's $2.99 once, or DM us for a free code.</span><button type="button" class="obtn" id="offerBtn">Unlock</button></div>
 </div></header>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap tabrow" role="tablist"><button type="button" role="tab" data-tab="workout" class="on" aria-selected="true">Workout</button><button type="button" role="tab" data-tab="group" aria-selected="false">Group <span class="gbadge" id="gbadge" hidden></span></button><button type="button" role="tab" data-tab="calc" aria-selected="false">Pace calculator</button></div></nav>
 
-<section class="band"><div class="wrap main">
+<section class="band" data-panel="workout"><div class="wrap main">
   <div class="run" aria-live="polite">
     <div class="phase"><span id="phase">Ready</span><span class="tag" id="repTag">4 × 200 m</span></div>
     <div class="clock" id="clock">26.0</div>
@@ -104,10 +104,11 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
       <button class="btn ghost" id="skipBtn" disabled>Skip rest</button>
       <button class="btn ghost" id="stopBtn" disabled>Stop</button>
     </div>
-    <p class="note">Rest starts when the target time runs out. You can lock your phone: the whole workout plays like a song, so the beeps keep going and the workout shows on your lock screen. Set the volume before you press start.</p>
+    <p class="note">🔒 You can lock your phone. The beeps keep going and the workout shows on your lock screen.</p>
     <audio id="aud" preload="auto" playsinline></audio>
     <dialog id="ud" class="lsd" aria-labelledby="udT">
       <h2 id="udT">Unlock the P4S Pace Beeper</h2>
+      <p class="small" id="uTrial" hidden>You've used your free workout. Unlock it to keep training.</p>
       <div class="freebox"><b>Get it FREE with a code</b><span>The first users get it free. DM <b>@programmed4speed</b> on Instagram for your free code, then type it in the box below.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM for my free code</a></div>
       <p><b>Or buy it for $2.99, one time.</b> Pay securely with Stripe and it unlocks right away. No code needed, you never pay again, and you get every future update.</p>
       <label>Have a code from our DMs? Enter it here<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
@@ -157,16 +158,24 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
 :root[data-theme=dark] .test,:root:not([data-theme=light]) .test{color:light-dark(var(--red),#ff8a70);border-color:light-dark(var(--red),#ff8a70)}
 </style>
   <div class="setup">
-    <h2>Workout</h2>
-    <div class="tools"><button type="button" class="tbtn" id="saveW">Save this workout</button><button type="button" class="tbtn" id="shareW">Share this workout</button></div>
+    <div class="shead"><h2>Workout</h2>
+      <details class="menu" id="wMenu"><summary>More <span aria-hidden="true">▾</span></summary>
+        <div class="mlist">
+          <button type="button" class="mi" id="saveW">💾 Save this workout</button>
+          <button type="button" class="mi" id="shareW">🔗 Share this workout</button>
+          <button type="button" class="mi" id="xOpen" hidden>📱 Use on my other devices</button>
+          <div class="mysaved" id="mySaved" hidden><h3>My workouts</h3><div class="savedlist" id="savedList"></div></div>
+        </div>
+      </details>
+    </div>
     <div class="savebox" id="saveBox" hidden><input id="saveName" type="text" maxlength="40" placeholder="Name it, like Tuesday 300s" aria-label="Workout name"><button type="button" class="tbtn on" id="saveOk">Save</button><button type="button" class="tbtn" id="saveNo">Cancel</button></div>
-    <div class="mysaved" id="mySaved" hidden><h3>My workouts</h3><div class="savedlist" id="savedList"></div></div>
     <p class="tmsg" id="tmsg" role="status"></p>
-    <div class="mode" role="group" aria-label="Workout type"><button type="button" class="mbtn on" id="mSame">Same reps</button><button type="button" class="mbtn" id="mMix">Mixed / ladder</button></div>
-    <div class="presets" id="presets"></div>
+    <div class="pickrow"><div class="mode" role="group" aria-label="Workout type"><button type="button" class="mbtn on" id="mSame">Same reps</button><button type="button" class="mbtn" id="mMix">Mixed / ladder</button></div>
+      <select id="quickSel" class="qsel" aria-label="Load a workout"><option value="">Load a workout…</option></select></div>
+    <div class="presets" id="presets" hidden></div>
     <fieldset id="fs">
       <div id="mixBox" class="mixbox" hidden>
-        <div class="presets" id="ladders"></div>
+        <div class="presets" id="ladders" hidden></div>
         <p class="mixtip">Tap ⋯ to copy a rep down or move it. You can also drag a rep by its number.</p>
         <div class="mixhead"><span>#</span><span>Distance (m)</span><span>Time</span><span class="rhd">Rest after <select id="restUnit2" class="runit sm" aria-label="Rest in minutes or seconds"><option value="min">min</option><option value="sec">sec</option></select></span><span></span></div>
         <div id="mixRows"></div>
@@ -180,6 +189,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
         <label class="uni rlab">Rest<span class="rrow"><input id="rest" type="text" inputmode="decimal" value="5" placeholder="5 or 2:30"><select id="restUnit" class="runit" aria-label="Rest in minutes or seconds"><option value="min">min</option><option value="sec">sec</option></select></span></label>
         <label>Countdown<select id="count"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
       </div>
+      <details class="acc" id="accSound"><summary>Sound &amp; volume<span class="accv" id="sndVal"></span></summary><div class="accb">
       <div class="row2">
         <label>Sound<select id="sound"><optgroup label="Classic"><option value="beep">Classic beep</option><option value="chirp">Double chirp</option><option value="watch">Stopwatch</option><option value="whistle">Whistle</option><option value="gun">Starting gun</option></optgroup><optgroup label="Musical"><option value="chime">Chime</option><option value="bell">Bell</option><option value="piano">Piano</option><option value="marimba">Marimba</option><option value="wood">Wood block</option><option value="cowbell">Cowbell</option></optgroup><optgroup label="Fun"><option value="blip">Blip</option><option value="coin">Video game coin</option><option value="laser">Laser</option><option value="bubble">Bubble pop</option><option value="horn">Air horn</option><option value="clap">Clap</option><option value="thump">Deep thump (good for earbuds)</option></optgroup></select></label>
         <button class="test" id="testBtn" type="button">Test</button>
@@ -189,11 +199,14 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
       </div>
       <label class="chk"><input id="ticks" type="checkbox" checked> Soft ticks just before each beep</label>
       <label class="chk"><input id="rise" type="checkbox" checked> Beeps rise in pitch through the rep</label>
+      </div></details>
+      <details class="acc" id="accPhone"><summary>Phone &amp; lock screen</summary><div class="accb">
       <label class="chk"><input id="lsChk" type="checkbox"> Show the live workout card on my lock screen</label>
       <label class="chk"><input id="awake" type="checkbox" checked> Keep my screen awake while this page is open</label>
+      </div></details>
     </fieldset>
     <p class="sum" id="sum"></p>
-    <details class="cust" id="cust"><summary>Customize</summary>
+    <details class="acc cust" id="cust"><summary>Look &amp; lock-screen card</summary><div class="accb">
       <div class="crow"><span class="clab">Panel color</span><div class="sws" id="sws"><button type="button" class="sw" data-c="#c23b22" style="background:#c23b22" aria-label="Track red" title="Track red"></button><button type="button" class="sw" data-c="#1f4fa3" style="background:#1f4fa3" aria-label="Navy" title="Navy"></button><button type="button" class="sw" data-c="#1c1c21" style="background:#1c1c21" aria-label="Black" title="Black"></button><button type="button" class="sw" data-c="#1f7a45" style="background:#1f7a45" aria-label="Forest" title="Forest"></button><button type="button" class="sw" data-c="#6b3fb3" style="background:#6b3fb3" aria-label="Purple" title="Purple"></button><button type="button" class="sw" data-c="#c2306f" style="background:#c2306f" aria-label="Pink" title="Pink"></button><button type="button" class="sw" data-c="#d0601a" style="background:#d0601a" aria-label="Orange" title="Orange"></button><button type="button" class="sw" data-c="#127a7a" style="background:#127a7a" aria-label="Teal" title="Teal"></button></div></div>
       <div class="grid">
         <label>Look<select id="pTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -207,8 +220,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
       <label class="chk"><input id="pLsNext" type="checkbox" checked> Target time and next mark</label>
       <label class="chk"><input id="pLsLeft" type="checkbox"> Time left in the whole workout</label>
       <p class="small2">These save on this phone.</p>
-      <button class="tbtn xdev" id="xOpen" type="button" hidden>Use on my other devices</button>
-    </details>
+    </div></details>
   </div>
 </div></section>
 
@@ -237,7 +249,7 @@ label input,label select{display:block;width:100%;margin-top:4px;min-height:46px
 .empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
 .watch{margin-top:12px;font-size:15px;color:var(--mut)}
 </style>
-<section class="band grp" id="group"><div class="wrap">
+<section class="band grp" id="group" data-panel="group" hidden><div class="wrap">
   <h2>Group tracking</h2>
   <p class="lead">Runners and coaches join the same group code. A coach can watch every runner's rep, rest and spot on the track live. Everyone opens this page, enters the same code and taps Join.</p>
   <div class="gform">
@@ -274,7 +286,7 @@ tr.top td{background:color-mix(in srgb,var(--red) 10%,transparent)}
 .use{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
 .fine{font-size:14px;color:var(--mut);margin:12px 0 0}
 </style>
-<section class="band calc"><div class="wrap">
+<section class="band calc" data-panel="calc" hidden><div class="wrap">
   <h2>Goal time calculator</h2>
   <p class="lead">Enter a race goal and the distance you're training at. Pick an effort and send it straight to the workout.</p>
   <div class="cgrid">
@@ -544,7 +556,7 @@ function onCmd(c){
 function coachInfo(){if(!grp)return;const n=[...runners.values()].filter(r=>r.st.armed&&!r.st.run).length;
  $('gall').disabled=!n;$('gall').textContent=n?'Start everyone ('+n+' ready)':'Start everyone';
  $('gcnote').textContent=n?'All ready runners start together in 3 seconds.':'Waiting for runners to tap Get ready.'}
-$('gready').addEventListener('click',()=>{if(!armed&&!unlocked()){$('umsg').textContent='';$('ud').showModal();return}arm()});
+$('gready').addEventListener('click',()=>{if(!armed&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=false;$('ud').showModal();return}arm()});
 $('gall').addEventListener('click',()=>{if(!grp||gRole!=='watch')return;grp.cmd({t:'start',d:3000}).catch(()=>{});$('gall').disabled=true;$('gcnote').textContent='Start sent. Everyone who was ready starts in 3 seconds.';setTimeout(coachInfo,4000)});
 function pause(){if(!running)return;paused=true;if(mode==='track'){try{aud.pause()}catch(e){}}else{try{ctx.suspend()}catch(e){}}cancelAnimationFrame(raf);$('phase').textContent='Paused';ui();pushP();msPos();msUpdate(true)}
 function silence(){if(master){master.disconnect();master=null}ac()}
@@ -557,12 +569,20 @@ function skip(){
 }
 setInterval(()=>{if(running&&!paused){const now=getNow(),s=plan.seg.find(g=>now>=g.s&&now<g.s+g.d);$('skipBtn').disabled=!(s&&s.k==='rest'&&s.s+s.d-now>5)}else $('skipBtn').disabled=true},250);
 
-$('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!unlocked()){$('umsg').textContent='';$('ud').showModal();return}if(!askLock())start()});
+$('startBtn').addEventListener('click',()=>{if(!(running&&paused)&&!canRun()){$('umsg').textContent='';$('uTrial').hidden=false;$('ud').showModal();return}if(!askLock())start()});
 /* ---------- unlock ($2.99 or a free code) ---------- */
 const UK='pacebeeper.unlock',BUY_URL='https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06';
 const UH=new Set(["71ee2308ea82cce591b79207","2993cd4997f5e21e19835860","fcbc4c8ddb98ff6a59f60e28","e14ccd7ea90c47b6c073f12b","9ce30633b41f3517e578bcfb","7e00ba38f2ce92a2bde0980b","f6ff9b4fed6fc3906338edec","64fdfc6729443e9b8355244a","face4cfc5af146320de146e7","ef1e13881a6ec213548068b6","f0b9f81e55e582c28a4cfd50","753bf9d9518f31e0d4d57f58", "b2bd9821f477a1e663b0adfa", "9e50706767e7aadbc2ffdd1a", "7e08dafb339b1fe81b9c4473", "f395f48d362c8b3827d3b05f", "28f7a00b99c1f98a65046911", "7f4a7fb0f5452c799f5627c1", "6f4fdedf57d275aa8ecf0775", "f012d081ab32c953809ac128", "39b502029af0bf9302924716", "642c3ebdbf3a0f966498954f", "2da2f51a0b2889bf8cad2d43", "e51110db2af6e89a229f1b3d", "c235390d88649a3aa276b8a9", "67dff9cbf070da0a157455b7", "2992bd7215530bdb891a3a46", "e524a4609929271b4e914ede", "de44631b4304469ad3527d55", "ba3af1ea75761fbb104d16b9", "dc89f89b8a5a096cf961e272", "585b07440df31d1ab95b73f0", "a52844fbc1b32c3102dbe82b", "fbbf14c40bdecf33a96d3cf6", "d6fabbf6dbe4e9995d486b9b", "89f826122679e9fbc315c675", "b138e82c3fd61516ace89329", "2fb3bd89d9e85b6b1f15940d", "453ab63e4760ec6a22618e01", "4fb8da32f61e6fc12e70ba74", "665b9a10dc5bb592e9606f59", "0bba5bc2e3250c429d3451f4", "cfe4e7db7000cd16499cc64b", "546f968d4ee7e96ec5f76580", "f7989c4b72780d34311d7963", "1fbbc1abe6f67dd93aa2bfb5", "a88340d8a7e29e7f234bf2aa", "3f42f53f9b7578f8ad1d40ac", "97ca9c20b02b2c50011171dc", "f487bf8fcddf74ccc0e6e711", "50f22ff6634a69b95f3edf57", "72d822fb36ac27ce31843e5a", "a90da0377f2834edbb011e33", "f35ffa163e680abcf8d7f429", "ce3af2fb9a838e83329b0ab9", "8cfccc6b3744224e39bb24c5", "4c664c993944bec38c4e5c9b", "3a86da6a3ed681ae3c62d2bf", "177e79ae5a85ade7b79ec5bd", "21fc5141085552d4daaabb4e", "a513af079deef183498899a4", "d9ff159b83ab081e7c5c26f7", "3483d526063f7e323027ec0e", "e64eda6ca5dd26aa21041064", "e116c0146888c30a7bae5164", "88600b135ae243dfc3297994", "cded66abe251e5966dad74b2", "ef4798e8b23b5ec5a1a0c0d8", "71c7480d1c36d69ea8cd289f", "60abab98d77dd22ef0ede67b", "3bc0e775879d31f4f39b5cb0", "0db9d2ccf1f9d1f43ae13be7", "704ef8d581d7535304ea7496", "30c2f73ec3e4c92bc02e9707", "5ee3a4ce7912cefaadd3081e", "8f2411bbb72f384837edc577"]);
 function ckGet(){const m=document.cookie.match(/(?:^|; )pbu=([0-9a-f]{24})/);return m?m[1]:''}
-function saveUnlock(h){try{localStorage.setItem(UK,h)}catch(e){}try{document.cookie='pbu='+h+'; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+function saveUnlock(h){setTimeout(()=>{try{offerUI()}catch(e){}},0);try{localStorage.setItem(UK,h)}catch(e){}try{document.cookie='pbu='+h+'; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+const TK='pacebeeper.trial';
+function trialUsed(){try{if(localStorage.getItem(TK))return true}catch(e){}return /(?:^|; )pbt=1/.test(document.cookie)}
+function useTrial(){try{localStorage.setItem(TK,String(Date.now()))}catch(e){}try{document.cookie='pbt=1; max-age=315360000; path=/pacebeeper; SameSite=Lax; Secure'}catch(e){}offerUI()}
+function canRun(){return unlocked()||!trialUsed()}
+function offerUI(){const o=document.getElementById('offer');if(!o)return;const t=document.getElementById('offerTxt'),b=document.getElementById('offerBtn');
+ if(unlocked()){o.classList.add('done');t.innerHTML='<b>Unlocked for good.</b> Thanks for supporting P4S.';b.hidden=true}
+ else if(!trialUsed()){o.classList.remove('done');t.innerHTML="<b>Your first workout is free.</b> After that it's $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock'}
+ else{o.classList.remove('done');t.innerHTML="<b>You've used your free workout.</b> Unlock it for $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock now'}}
 const unlocked=()=>{let h='';try{h=localStorage.getItem(UK)||''}catch(e){}if(UH.has(h))return true;const c=ckGet();if(UH.has(c)){saveUnlock(c);return true}return false};
 async function hcode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 if(BUY_URL)$('uBuy').href=BUY_URL;
@@ -617,7 +637,7 @@ function calc(){
  $('tbody').innerHTML=pcts.map(p=>{const t=goal*(rd/race)/(p/100);return '<tr class="'+(p===100?'top':'')+'"><td>'+p+'%</td><td class="big">'+fmt2(t)+'</td><td>'+fmt2(t/rd*100)+'</td><td>'+(t/rd*50).toFixed(2)+' s</td><td><button class="use" type="button" data-t="'+t.toFixed(2)+'" data-d="'+rd+'">Use</button></td></tr>'}).join('');
 }
 $('tbody').addEventListener('click',e=>{const b=e.target.closest('.use');if(!b||running)return;$('dist').value=b.dataset.d;$('time').value=(+b.dataset.t)<60?b.dataset.t:fmt2(+b.dataset.t);
- every50();idle();save();window.scrollTo({top:0,behavior:'smooth'})});
+ every50();idle();save();showTab('workout');window.scrollTo({top:0,behavior:'smooth'})});
 ['race','goal','repd'].forEach(i=>$(i).addEventListener('input',()=>{calc();save()}));
 $('race').addEventListener('change',()=>{if(+$('repd').value>+$('race').value)$('repd').value=$('race').value;calc()});
 
@@ -894,7 +914,7 @@ let mixOpen=-1;
 function mixRender(){const n=mix.rows.length;$('mixRows').innerHTML=mix.rows.map((r,i)=>'<div class="mixrow" data-i="'+i+'"><span class="grip" title="Drag to move" aria-hidden="true">'+(i+1)+'</span><input data-k="d" inputmode="numeric" value="'+esc(r.d)+'" aria-label="Rep '+(i+1)+' distance"><input data-k="t" inputmode="decimal" value="'+esc(r.t)+'" aria-label="Rep '+(i+1)+' time"><input data-k="r" inputmode="decimal" value="'+esc(r.r)+'" aria-label="Rep '+(i+1)+' rest after" '+(i===n-1?'placeholder="last"':'')+'><button type="button" class="more" aria-expanded="'+(i===mixOpen)+'" aria-label="Rep '+(i+1)+' options">⋯</button>'+(i===mixOpen?'<div class="mixact"><button type="button" data-a="copy">Copy down</button><button type="button" data-a="up"'+(i===0?' disabled':'')+'>↑ Move up</button><button type="button" data-a="down"'+(i===n-1?' disabled':'')+'>↓ Move down</button><button type="button" class="rm" data-a="rm"'+(n<=1?' disabled':'')+'>Remove</button></div>':'')+'</div>').join('')}
 function mixMove(from,to){if(to<0||to>=mix.rows.length||from===to)return;const [r]=mix.rows.splice(from,1);mix.rows.splice(to,0,r);mixFixLast();mixSave()}
 function mixFixLast(){/* keep a rest on every rep but the last */for(let i=0;i<mix.rows.length-1;i++)if(mix.rows[i].r===''||mix.rows[i].r==='0')mix.rows[i].r=restIn('3');const l=mix.rows[mix.rows.length-1];if(l)l.r='0'}
-function mixMode(){$('mSame').classList.toggle('on',!mix.on);$('mMix').classList.toggle('on',mix.on);$('mixBox').hidden=!mix.on;$('fs').classList.toggle('fs-mix',mix.on);$('presets').hidden=mix.on;if(!running)idle()}
+function mixMode(){$('mSame').classList.toggle('on',!mix.on);$('mMix').classList.toggle('on',mix.on);$('mixBox').hidden=!mix.on;$('fs').classList.toggle('fs-mix',mix.on);if(!running)idle()}
 $('mSame').addEventListener('click',()=>{if(running)return;every50();mix.on=false;mixSave();mixMode()});
 $('mMix').addEventListener('click',()=>{if(running)return;every50();mix.on=true;mixSave();mixRender();mixMode()});
 $('mixRows').addEventListener('input',e=>{const row=e.target.closest('.mixrow');if(!row)return;mix.rows[+row.dataset.i][e.target.dataset.k]=e.target.value;mixSave();if(!running)idle()});
@@ -963,14 +983,82 @@ function takeCW(cw,from){if(!cw||typeof cw!=='object'||!cw.id||cw.id===appliedCW
  appliedCW=cw.id;try{sessionStorage.setItem('pb.cw',cw.id)}catch(e){}const wasArmed=armed;if(armed)disarm();applyW(cw.w);
  $('gsent').hidden=false;$('gsent').textContent=from+' sent your workout: '+wlFull(cleanW(cw.w))+'. It is loaded and ready.'+(wasArmed?' Tap Get ready again.':'');
  $('tmsg').textContent=$('gsent').textContent;
- window.scrollTo({top:0,behavior:'smooth'})}
+ showTab('workout');window.scrollTo({top:0,behavior:'smooth'})}
 function applyPendingCW(){if(pendingCW&&!running){const p=pendingCW;pendingCW=null;takeCW(p.cw,p.from)}}
+/* ---------- tabs ---------- */
+function showTab(t){document.querySelectorAll('#tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ document.querySelectorAll('section[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t);try{sessionStorage.setItem('pb.tab',t)}catch(e){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;showTab(b.dataset.tab);const tb=$('tabs');if(tb.getBoundingClientRect().top<0||scrollY>tb.offsetTop)scrollTo({top:tb.offsetTop,behavior:'smooth'})});
+try{const t=sessionStorage.getItem('pb.tab');if(t&&t!=='workout')showTab(t)}catch(e){}
+function gBadge(){const n=runners.size;const g=$('gbadge');g.hidden=!grp;g.textContent=grp?(n?String(n):'•'):''}
+setInterval(gBadge,1500);
+/* ---------- offer bar ---------- */
+$('offerBtn').addEventListener('click',()=>{$('umsg').textContent='';$('uTrial').hidden=!trialUsed();$('ud').showModal()});
+offerUI();
+setInterval(()=>{if(running&&!unlocked()&&!trialUsed()&&plan&&getNow()>Math.min(60,plan.total*0.5))useTrial()},2000);
+/* ---------- load-a-workout dropdown ---------- */
+function qsFill(){const q=$('quickSel');let h='<option value="">Load a workout…</option>';
+ if(saved.length)h+='<optgroup label="My workouts">'+saved.map((x,i)=>'<option value="s'+i+'">'+esc(x.n)+'</option>').join('')+'</optgroup>';
+ h+='<optgroup label="Quick workouts">'+presets.map((p,i)=>'<option value="p'+i+'">'+esc(p.n)+'</option>').join('')+'</optgroup>';
+ h+='<optgroup label="Ladders">'+LAD.map((l,i)=>'<option value="l'+i+'">'+esc(l[0])+'</option>').join('')+'</optgroup>';q.innerHTML=h}
+$('quickSel').addEventListener('change',e=>{const v=e.target.value;e.target.value='';if(!v||running)return;const k=v[0],i=+v.slice(1);
+ if(k==='p'){if(mix.on){mix.on=false;mixSave();mixMode()}$('presets').querySelectorAll('.chip')[i].click();$('tmsg').textContent='Loaded '+presets[i].n+'.'}
+ else if(k==='l'){if(!mix.on){mix.on=true;mixSave();mixRender();mixMode()}$('ladders').querySelectorAll('.chip')[i].click();$('tmsg').textContent='Loaded the '+LAD[i][0]+' ladder.'}
+ else if(k==='s'&&saved[i]){applyW(saved[i].w);$('tmsg').textContent='Loaded "'+saved[i].n+'".'}});
+const _svR=svRender;svRender=function(){_svR();qsFill()};qsFill();
+/* menu closes after an action */
+$('wMenu').addEventListener('click',e=>{if(e.target.closest('.mi'))setTimeout(()=>{$('wMenu').open=false},50)});
+document.addEventListener('click',e=>{if($('wMenu').open&&!e.target.closest('#wMenu'))$('wMenu').open=false});
+/* sound summary in the collapsed row */
+function sndSum(){const o=$('sound').selectedOptions[0];$('sndVal').textContent=(o?o.textContent:'')+' · '+$('vol').value+'%'}
+['sound','vol'].forEach(i=>$(i).addEventListener('input',sndSum));
 mixRender();mixMode();
 try{if(!localStorage.getItem('pacebeeper.vol100')){localStorage.setItem('pacebeeper.vol100','1');const st=JSON.parse(localStorage.getItem(KEY)||'null');if(st&&st.vol!==undefined){st.vol='100';localStorage.setItem(KEY,JSON.stringify(st))}}}catch(e){}
-load();$('restUnit2').value=RU();$('rest').placeholder=RU()==='sec'?'90':'5 or 2:30';every50();loadFromLink();idle();calc();ui();
+load();setTimeout(sndSum,0);$('restUnit2').value=RU();$('rest').placeholder=RU()==='sec'?'90':'5 or 2:30';every50();loadFromLink();idle();calc();ui();
 }
 </script>
-<footer class="band foot"><div class="wrap">Want a speed program built for your sport? <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed custom programs</a></div></footer>
+<footer class="band foot"><div class="wrap">Want a speed program built for your sport? <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed custom programs</a><p class="wipf">The Pace Beeper is still in beta. New features are coming, and feedback is welcome in our <a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">Instagram DMs</a>.</p></div></footer>
 <script data-goatcounter="https://programmed4speed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* ---- condensed, pro layout ---- */
+.hdr{padding-top:clamp(14px,2.4vw,28px)!important;padding-bottom:10px!important}
+.hdr h1{font-size:clamp(32px,4.4vw,44px)}.hdr .p4s{margin-bottom:4px;font-size:15px}
+.lede{margin:4px 0 0;color:var(--mut);max-width:60ch;font-size:16px}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding:10px 12px 10px 16px;border:1px solid var(--line);border-left:4px solid var(--hi);border-radius:12px;background:var(--panel);max-width:760px;font-size:15px}
+.offer b{font-weight:600}.obtn{min-height:40px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}.offer.done{border-left-color:#2f7a3a}
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:0 0 auto;min-height:48px;padding:0 14px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabrow button.on{color:var(--ink);border-bottom-color:var(--red)}
+.gbadge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}.gbadge[hidden]{display:none}
+section[data-panel][hidden]{display:none}
+section[data-panel]{padding-top:clamp(14px,2.4vw,28px)}
+.legend{display:none!important}
+.proghd{margin-top:12px;font-size:16px}.proghd b{font-size:22px}
+.ctrl{gap:8px;margin-top:16px}.go{flex:1 1 100%}.ctrl .ghost{flex:1 1 0;min-height:44px;font-size:18px;padding:0 10px}
+.note{font-size:13px;margin-top:12px}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+.setup h2{font-size:30px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600}.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{border-color:var(--red)}
+.mlist{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:min(300px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px}
+.mi{display:block;width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}.mi:hover{background:var(--bg)}.mi[hidden]{display:none}
+.mlist .mysaved{border-top:1px solid var(--line);margin:6px 0 0;padding:10px 6px 4px}.mlist .mysaved h3{font-size:14px;color:var(--mut);font-weight:600}
+.pickrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.pickrow .mode{margin:0}
+.qsel{flex:1 1 180px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.acc{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:transparent}
+.acc summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Barlow,system-ui,sans-serif!important;font-weight:600!important;font-size:16px!important}
+.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:'▾';color:var(--mut);transition:transform .15s}.acc[open] summary::after{transform:rotate(180deg)}
+.accv{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px}
+.accb{padding:0 0 14px}.acc .row2{margin-top:0}
+.sum{font-size:14px}
+.cust{margin-top:10px}
+.wipf{margin:8px 0 0;font-size:14px}
+
+.ctrl .go{flex:1 1 100%;min-height:58px;font-size:26px}.ctrl .ghost{white-space:nowrap;font-size:17px}
+.presets[hidden],#presets,#ladders{display:none!important}
+.run .phase{font-size:20px}
+</style>
 </body>
 </html>
