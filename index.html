@@ -542,7 +542,7 @@ async function arm(){voicePrime();
 }
 function disarm(){if(!armed)return;armed=false;clearTimeout(goT);goT=null;if(!running){freeAudio();mode='live';idle();$('fs').disabled=false}armUI();ui();pushP(true)}
 function go(){
- if(!armed)return;armed=false;clearTimeout(goT);goT=null;
+ if(!armed)return;armed=false;clearTimeout(goT);goT=null;showTab('workout');try{window.scrollTo({top:0})}catch(e){}
  if(mode==='track'){aud.currentTime=0;aud.play().catch(()=>{});begin(false)}
  else begin(armFell);
  armUI();
@@ -989,9 +989,9 @@ $('gsend').addEventListener('click',()=>{if(!grp||gRole!=='watch')return;coachW=
 function takeCW(cw,from){if(!cw||typeof cw!=='object'||!cw.id||cw.id===appliedCW||gRole!=='run')return;
  if(running){pendingCW={cw,from};$('gsent').hidden=false;$('gsent').textContent=from+' sent a new workout: '+wl(cleanW(cw.w))+'. It loads when you finish this one.';return}
  appliedCW=cw.id;try{sessionStorage.setItem('pb.cw',cw.id)}catch(e){}const wasArmed=armed;if(armed)disarm();applyW(cw.w);
- $('gsent').hidden=false;$('gsent').textContent=from+' sent your workout: '+wlFull(cleanW(cw.w))+'. It is loaded and ready.'+(wasArmed?' Tap Get ready again.':'');
+ $('gsent').hidden=false;$('gsent').textContent=from+' sent your workout: '+wlFull(cleanW(cw.w))+'. It is loaded. Tap Get ready for coach start'+(wasArmed?' again':'')+', or open the Workout tab to start on your own.';
  $('tmsg').textContent=$('gsent').textContent;
- showTab('workout');window.scrollTo({top:0,behavior:'smooth'})}
+ showTab('group');const gc=$('gcoach');if(gc&&!gc.hidden)gc.scrollIntoView({behavior:'smooth',block:'center'})}
 function applyPendingCW(){if(pendingCW&&!running){const p=pendingCW;pendingCW=null;takeCW(p.cw,p.from)}}
 /* ---------- tabs ---------- */
 function showTab(t){document.querySelectorAll('#tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
