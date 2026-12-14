@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use the P4S Pace Beeper | Guide and FAQ</title>
+<meta name="description" content="Step-by-step guide to the P4S Pace Beeper: set up a workout, run ladders, sounds, lock screen, group mode for coaches, pace calculator, troubleshooting and FAQ.">
+<meta name="theme-color" content="#c23b22">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe9,#141210);--ink:light-dark(#1b1715,#f2ece6);--mut:light-dark(#6b625b,#a69c94);--panel:light-dark(#fff,#1e1b19);--line:light-dark(#ddd3c9,#36312d);--red:#c23b22;--hi:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+header{background:var(--red);color:#fff;padding:28px 0 30px}
+header a.back{color:#fff;opacity:.9;text-decoration:none;font-weight:600;font-size:15px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,8vw,60px);margin:8px 0 6px}
+header p{margin:0;font-size:18px;opacity:.95}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;background:#fff;color:#1b1715}
+.btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:26px 0}
+nav.toc h2{font-size:24px;margin-bottom:8px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid;margin:3px 0}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:560px){nav.toc ol{columns:1}}
+section{margin:34px 0}
+section>h2{font-size:clamp(30px,6vw,40px);padding-top:6px;border-top:4px solid var(--red);display:inline-block;margin-bottom:10px}
+h3{font-size:24px;margin:22px 0 6px}
+p{margin:0 0 12px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 14px}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 12px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 18px/32px "Barlow Condensed",sans-serif;text-align:center}
+ul{padding-left:22px;margin:0 0 12px}
+li{margin:4px 0}
+.ui{display:inline-block;padding:0 8px;border-radius:7px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:.94em;white-space:nowrap}
+.tip{background:light-dark(#fff7d1,#2b2513);border-left:5px solid var(--hi);border-radius:10px;padding:12px 16px;margin:12px 0 16px}
+.warn{background:light-dark(#fde9e4,#2e1a16);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px;margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.tblw{overflow-x:auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 16px}
+details summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;position:relative;padding-right:28px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:0;top:10px;font-size:24px;color:var(--red)}
+details[open] summary::after{content:"–"}
+details>div{padding:0 0 14px}
+a{color:var(--red)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--mut);font-size:15px;text-align:center}
+.top{display:inline-block;margin-top:6px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="./">← Back to the Pace Beeper</a>
+  <h1>How to use the P4S Pace Beeper</h1>
+  <p>Everything it does, step by step, plus answers to the questions we get the most.</p>
+  <div class="cta"><a class="btn" href="./">Open the Pace Beeper</a><a class="btn alt" href="#faq">Jump to the FAQ</a></div>
+</div></header>
+
+<main class="wrap">
+
+<nav class="toc" aria-label="Contents"><h2>In this guide</h2><ol>
+  <li><a href="#quick">Quick start (2 minutes)</a></li>
+  <li><a href="#unlock">Unlocking it</a></li>
+  <li><a href="#home">Put it on your home screen</a></li>
+  <li><a href="#setup">Set up a workout</a></li>
+  <li><a href="#load">Load a ready-made workout</a></li>
+  <li><a href="#ladder">Ladders and mixed reps</a></li>
+  <li><a href="#sound">Sounds and volume</a></li>
+  <li><a href="#run">Running the workout</a></li>
+  <li><a href="#lock">Lock screen and screen settings</a></li>
+  <li><a href="#look">Change the look</a></li>
+  <li><a href="#save">Save and share workouts</a></li>
+  <li><a href="#devices">Use it on other devices</a></li>
+  <li><a href="#group">Group mode for coaches</a></li>
+  <li><a href="#calc">Pace calculator</a></li>
+  <li><a href="#done">After the workout</a></li>
+  <li><a href="#fix">Troubleshooting</a></li>
+  <li><a href="#faq">FAQ</a></li>
+</ol></nav>
+
+<section id="quick"><h2>Quick start</h2>
+<p>If you just want to run, this is all you need:</p>
+<ol class="steps">
+  <li>Open <b>programmed4speed-cpu.github.io/pacebeeper</b> on your phone.</li>
+  <li>Type your workout: <span class="ui">Reps</span>, <span class="ui">Distance (m)</span>, <span class="ui">Target time</span> and <span class="ui">Rest</span>. Example: 4 reps, 200 m, 26.0, 5 minutes rest.</li>
+  <li>Turn your phone's volume up and tap <span class="ui">Start workout</span>.</li>
+  <li>Get to the line during the countdown. Go on the start beep.</li>
+  <li>Run to the beeps. A beep plays every 50 m at the exact moment you should be passing that mark. If you get there before the beep, you're ahead of pace. If the beep plays before you get there, you're behind.</li>
+  <li>When the rep ends, the rest timer starts by itself, counts you down, and starts the next rep. You don't touch your phone until the workout is done.</li>
+</ol>
+<div class="tip"><b>Tip:</b> you can lock your phone and put it in your pocket or on the ground. The beeps keep going.</div>
+</section>
+
+<section id="unlock"><h2>Unlocking it</h2>
+<p>There are three ways to unlock the Pace Beeper. Tap <span class="ui">Unlock</span> in the bar at the top, or just tap <span class="ui">Start workout</span> and the unlock box opens.</p>
+<h3>1. Buy it: $2.99, one time</h3>
+<ol class="steps">
+  <li>Tap <span class="ui">Buy $2.99</span>. A secure Stripe checkout opens (cards, Apple Pay and Google Pay).</li>
+  <li>After you pay, you're sent back to the Pace Beeper and it unlocks right away. No code needed.</li>
+  <li>It's yours forever, with every future update. No subscription.</li>
+  <li><b>Bonus:</b> DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a> on Instagram your receipt and your event (for example "100/200") and we'll send you a free week of sprint workouts built for you.</li>
+</ol>
+<div class="warn"><b>Paid but it's still locked?</b> This can happen if the checkout page was closed before it sent you back. DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a> your receipt and we'll unlock it for you.</div>
+<h3>2. Try one workout free</h3>
+<p>In the unlock box, type your email under <span class="ui">Try one workout free</span> and tap <span class="ui">Start my free workout</span>. That unlocks one full workout on that phone. After it, you can buy it for $2.99 to keep using it. It's one free workout per person.</p>
+<h3>3. Use a code</h3>
+<p>If we gave you a code (they look like <b>P4S-FREE-XXXXX</b>), type it in <span class="ui">Have a code? Enter it here</span> and tap <span class="ui">Use code</span>. Capital or small letters both work.</p>
+</section>
+
+<section id="home"><h2>Put it on your home screen</h2>
+<p>The Pace Beeper is a website, so there's nothing to download from an app store. You can still put an icon on your home screen so it opens like an app:</p>
+<ul>
+  <li><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <span class="ui">Add to Home Screen</span>, then <span class="ui">Add</span>.</li>
+  <li><b>Android (Chrome):</b> tap the ⋮ menu, then <span class="ui">Add to Home screen</span> or <span class="ui">Install app</span>.</li>
+</ul>
+<div class="tip">Your settings and saved workouts stay on that phone, so open it the same way each time (always from the icon, or always from the same browser).</div>
+</section>
+
+<section id="setup"><h2>Set up a workout</h2>
+<p>Under <span class="ui">Workout</span>, pick <span class="ui">Same reps</span> (every rep the same) or <span class="ui">Mixed / ladder</span> (each rep different, see <a href="#ladder">Ladders</a>). For same reps, fill in:</p>
+<div class="tblw"><table>
+<tr><th>Box</th><th>What it means</th><th>Example</th></tr>
+<tr><td><span class="ui">Reps</span></td><td>How many times you run the distance.</td><td>4</td></tr>
+<tr><td><span class="ui">Distance (m)</span></td><td>Length of each rep in meters.</td><td>200</td></tr>
+<tr><td><span class="ui">Target time</span></td><td>The time you want to run each rep in. Type seconds (<b>26</b> or <b>26.0</b>) or minutes:seconds (<b>1:05.5</b>).</td><td>26.0</td></tr>
+<tr><td><span class="ui">Beep every (m)</span></td><td>How often it beeps. It starts at 50 m every time you change workouts, and you can change it. 100 means a beep every 100 m.</td><td>50</td></tr>
+<tr><td><span class="ui">Rest</span></td><td>Rest between reps. Use the <span class="ui">min</span> / <span class="ui">sec</span> switch next to it to choose minutes or seconds.</td><td>5 min, or 90 sec</td></tr>
+<tr><td><span class="ui">Countdown</span></td><td>How long you get before the first rep, to put your phone down and get on the line.</td><td>10 s</td></tr>
+</table></div>
+<p>Under the run panel, the big clock shows the target time and the line under it tells you how far apart the beeps are (for example "Beep every 6.50 s").</p>
+<h3>The time estimate</h3>
+<p>The line with ⏱ shows the total distance, about how long the whole workout takes, and what time you'll finish if you start now. For example: "⏱ 800 m total · about 17 min · done by 6:45 PM if you start now." While you run, it changes to the time left.</p>
+</section>
+
+<section id="load"><h2>Load a ready-made workout</h2>
+<p>Tap <span class="ui">Load a workout…</span> to fill everything in with one tap. Change anything after it loads.</p>
+<ul>
+  <li><b>My workouts:</b> the ones you saved (see <a href="#save">Save and share</a>).</li>
+  <li><b>Quick workouts:</b> 4×200 @ 26 with 5:00 rest, 6×150 @ 18.5 with 3:00, 3×300 @ 40 with 8:00, 8×100 @ 13 with 2:00, 2×400 @ 58 with 10:00.</li>
+  <li><b>Ladders:</b> 600-400-200, 300-200-100, 100-200-300-200-100, 200-300-400-300-200, 3 sets × 3×100, and 4×150 + 2×300.</li>
+</ul>
+</section>
+
+<section id="ladder"><h2>Ladders and mixed reps</h2>
+<p>Tap <span class="ui">Mixed / ladder</span> when each rep is different. Every row is one rep with its own <span class="ui">Distance (m)</span>, <span class="ui">Time</span> and <span class="ui">Rest after</span>.</p>
+<ol class="steps">
+  <li>Load a ladder from <span class="ui">Load a workout…</span>, or type your own rows.</li>
+  <li>Tap <span class="ui">+ Add rep</span> to add a row at the bottom.</li>
+  <li>Tap <span class="ui">⋯</span> on a row to <b>Copy down</b> (duplicates that rep right below it, so you don't retype it), <b>Move up</b>, <b>Move down</b> or <b>Remove</b>.</li>
+  <li>To reorder quickly, press and drag a rep by its number.</li>
+  <li>Rest can be minutes or seconds with the min / sec switch, the same as same-reps workouts.</li>
+</ol>
+<div class="tip">The last rep has no rest after it, because the workout ends there.</div>
+</section>
+
+<section id="sound"><h2>Sounds and volume</h2>
+<p>Open <span class="ui">Sound &amp; volume</span>.</p>
+<ul>
+  <li><span class="ui">Sound</span>: 18 to pick from, like Classic beep, Whistle, Starting gun, Air horn, Video game coin and Deep thump. Tap <span class="ui">Test</span> to hear it. Every sound is leveled so each beep plays at full volume.</li>
+  <li><span class="ui">Volume</span>: the Pace Beeper's own volume. Leave it at 100 and use your phone's buttons for the rest.</li>
+  <li><span class="ui">Warning before rest ends</span>: a heads-up beep 10, 15 or 30 seconds before the next rep, so you can walk back to the line. Pick Off to turn it off. It only plays when the rest is long enough.</li>
+  <li><span class="ui">Say "3, 2, 1, go" out loud</span>: your phone counts you in by voice. This one only works while the screen is on.</li>
+  <li><span class="ui">Soft ticks just before each beep</span>: quiet ticks that lead into each beep, so you can feel the timing coming.</li>
+  <li><span class="ui">Beeps rise in pitch through the rep</span>: each beep is a little higher than the last, so you can hear how far into the rep you are.</li>
+</ul>
+<div class="tip"><b>Wearing earbuds?</b> Try <b>Deep thump</b>. It's easy to hear without being harsh.</div>
+</section>
+
+<section id="run"><h2>Running the workout</h2>
+<h3>Start</h3>
+<p>Tap <span class="ui">Start workout</span>. The first time, it asks if you want the live workout card on your lock screen (see <a href="#lock">Lock screen</a>). Then the countdown starts.</p>
+<h3>What you'll hear</h3>
+<ul>
+  <li><b>3, 2, 1 beeps</b> and a <b>start beep</b> to begin each rep.</li>
+  <li>A <b>beep at every mark</b> (every 50 m unless you changed it), at the exact time you should be there.</li>
+  <li>A <b>finish beep</b> at your target time, then the rest starts.</li>
+  <li>The optional <b>warning beep</b> near the end of rest, then 3, 2, 1 and go for the next rep.</li>
+  <li>A <b>done</b> sound after the last rep.</li>
+</ul>
+<h3>What you'll see</h3>
+<ul>
+  <li>The phase (Get ready, Rep 2 of 4, Rest, Workout done) and the rep distance.</li>
+  <li>The big clock: time in the rep, or rest left.</li>
+  <li>The track picture: your rep in yellow, the start line, the finish, and a dot showing where you should be right now.</li>
+  <li>The progress bar for the whole workout.</li>
+</ul>
+<h3>The buttons</h3>
+<div class="tblw"><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td><span class="ui">Pause</span></td><td>Freezes everything. Tap <span class="ui">Start workout</span> to keep going from the same spot.</td></tr>
+<tr><td><span class="ui">Skip rest</span></td><td>Jumps to the last 5 seconds of rest, so you still get the 3, 2, 1 countdown. It only works when there's more than 5 seconds of rest left.</td></tr>
+<tr><td><span class="ui">Stop</span></td><td>Ends the workout and resets to Ready.</td></tr>
+</table></div>
+<div class="warn"><b>Phone call or another app?</b> If a call or another app takes over the sound, the Pace Beeper pauses and tells you. Tap <span class="ui">Start workout</span> to pick up where you left off.</div>
+</section>
+
+<section id="lock"><h2>Lock screen and screen settings</h2>
+<p>Open <span class="ui">Phone &amp; lock screen</span>.</p>
+<ul>
+  <li><span class="ui">Show the live workout card on my lock screen</span>: lock your phone mid-workout and a card shows your rep, clock, spot on the track and progress, with pause and skip-rest buttons. On Android you'll also be asked to allow one silent notification that updates as you go.</li>
+  <li><span class="ui">Keep my screen awake while this page is open</span>: stops the screen from turning off. Turn this on if you want to watch the clock or use the voice countdown.</li>
+</ul>
+<p>Under <span class="ui">Look &amp; lock-screen card</span> → <b>On the lock screen, show</b>, pick what the card shows: rep or rest and which rep, the clock, workout % done, target time and next mark, and time left in the whole workout.</p>
+</section>
+
+<section id="look"><h2>Change the look</h2>
+<p>Open <span class="ui">Look &amp; lock-screen card</span>:</p>
+<ul>
+  <li><span class="ui">Panel color</span>: the color of the run panel.</li>
+  <li><span class="ui">Look</span>: Auto (follows your phone), Light or Dark.</li>
+  <li><span class="ui">Clock size</span>: Normal or Huge, so you can read it from the track.</li>
+  <li><span class="ui">Run screen</span>: Color, or Black (night) for evening sessions. Night mode is easier on the eyes and on your battery.</li>
+  <li><span class="ui">Show the track picture</span>: turn it off for a smaller screen.</li>
+</ul>
+<p>These save on that phone.</p>
+</section>
+
+<section id="save"><h2>Save and share workouts</h2>
+<p>Tap <span class="ui">More ▾</span> next to Workout.</p>
+<ul>
+  <li><span class="ui">💾 Save this workout</span>: give it a name like "Tuesday 300s" and tap <span class="ui">Save</span>. Saving with the same name updates it.</li>
+  <li><b>My workouts</b>: tap one to load it. Tap ⧉ to make a copy (handy for a slightly different version), or delete one you don't need.</li>
+  <li><span class="ui">🔗 Share this workout</span>: makes a link to the exact workout, ladders included. Send it to a teammate and it opens with everything filled in.</li>
+</ul>
+</section>
+
+<section id="devices"><h2>Use it on other devices</h2>
+<p>Once you've bought it, it's yours on every phone, tablet and computer. Tap <span class="ui">More ▾</span> → <span class="ui">📱 Use on my other devices</span>, then:</p>
+<ul>
+  <li>Scan the QR code with the other phone's camera, or</li>
+  <li>Tap <span class="ui">Copy link</span>, <span class="ui">Text it to me</span> or <span class="ui">Email it to me</span> and open the link on the other device.</li>
+</ul>
+<div class="warn">Keep that link private. Anyone who opens it gets your unlock.</div>
+</section>
+
+<section id="group"><h2>Group mode for coaches</h2>
+<p>Group mode lets a coach send one workout to every runner's phone, start everyone at the same time, and watch each runner live. Open the <span class="ui">Group</span> tab on every phone.</p>
+<h3>Coach</h3>
+<ol class="steps">
+  <li>Type <span class="ui">Your name</span>, tap <span class="ui">New</span> to make a group code (or type your own, like "tampa-sprints"), set <span class="ui">I'm</span> to <b>Watching (coach)</b> and tap <span class="ui">Join group</span>.</li>
+  <li>Tell your athletes the group code.</li>
+  <li>Build the workout on the Workout tab, then come back to Group and tap <span class="ui">Send my workout to the group</span>. It loads on every runner's phone.</li>
+  <li>When runners are ready, the button shows how many: <span class="ui">Start everyone (5 ready)</span>. Tap it. Three seconds later every runner's countdown starts together.</li>
+  <li>Watch the list: each runner's rep, rest and spot on the track, live.</li>
+</ol>
+<h3>Runners</h3>
+<ol class="steps">
+  <li>Type <span class="ui">Your name</span> and the coach's <span class="ui">Group code</span>, keep <span class="ui">I'm</span> on <b>Running</b>, and tap <span class="ui">Join group</span>.</li>
+  <li>When the coach sends the workout, you'll see "Coach sent your workout… It is loaded."</li>
+  <li>Tap <span class="ui">Get ready for coach start</span>. It changes to <b>Ready ✓</b>. Tap it again to cancel.</li>
+  <li>When the coach taps Start everyone, your phone jumps to the run screen and the countdown starts. You can also tap <span class="ui">Start on my own</span> on the Workout tab.</li>
+</ol>
+<div class="tip">Group mode needs an internet connection on every phone. Each runner's phone needs to be unlocked (bought, a code, or their free workout). The coach's phone doesn't need to be unlocked just to watch.</div>
+</section>
+
+<section id="calc"><h2>Pace calculator</h2>
+<p>Turn a race goal into rep times. Open the <span class="ui">Pace calculator</span> tab:</p>
+<ol class="steps">
+  <li>Pick the <span class="ui">Race</span> (60 m to 1600 m) and type your <span class="ui">Goal time</span> (22.50 or 1:52.0).</li>
+  <li>Type the <span class="ui">Rep distance (m)</span> you're training at.</li>
+  <li>The table shows each effort level with the rep time, the time per 100 m, and how far apart the 50 m beeps will be.</li>
+  <li>Tap <span class="ui">Use</span> on a row to send that distance and time straight to your workout.</li>
+</ol>
+<div class="tip">It's a rough guide that scales your goal pace evenly. Real races aren't even (a 200 inside a 400 is faster than this shows), so adjust to how your coach programs it.</div>
+</section>
+
+<section id="done"><h2>After the workout</h2>
+<p>When you finish, a <b>Workout done!</b> card pops up with your workout on it. Tap <span class="ui">Share to story</span> or <span class="ui">Save image</span> and tag <a href="https://www.instagram.com/programmed4speed/">@programmed4speed</a>. We repost the best ones.</p>
+</section>
+
+<section id="fix"><h2>Troubleshooting</h2>
+<details><summary>I don't hear anything</summary><div>
+<ul>
+  <li>Turn your phone's volume up with the side buttons while the Pace Beeper is open (that's the media volume).</li>
+  <li>Check that <span class="ui">Volume</span> under Sound &amp; volume isn't turned down, and tap <span class="ui">Test</span>.</li>
+  <li>On iPhone, if you still hear nothing, flip the ring/silent switch to ring and try again.</li>
+  <li>If you're connected to Bluetooth headphones or a speaker, the sound goes there.</li>
+</ul></div></details>
+<details><summary>The beeps stopped when I locked my phone</summary><div>
+<ul>
+  <li>Start the workout first, then lock the phone. Don't close the browser tab or swipe the browser away.</li>
+  <li>Low Power Mode or battery saver can stop background sound on some phones. Turn it off for the workout.</li>
+  <li>If the browser blocks lock-screen audio, the Pace Beeper tells you to keep the screen on. Turn on <span class="ui">Keep my screen awake</span>.</li>
+</ul></div></details>
+<details><summary>The voice countdown doesn't talk</summary><div>The spoken "3, 2, 1, go" only works while the screen is on. Turn on <span class="ui">Keep my screen awake</span>, and check that <span class="ui">Say "3, 2, 1, go" out loud</span> is checked. The regular countdown beeps always play.</div></details>
+<details><summary>It paused by itself</summary><div>A call, an alarm or another app took over the sound. Tap <span class="ui">Start workout</span> to keep going from the same spot.</div></details>
+<details><summary>My saved workouts or settings are gone</summary><div>They save on the phone and browser you used. Opening it in a different browser (or a private tab) starts fresh. Open it the same way each time, like from the home screen icon.</div></details>
+<details><summary>I bought it but it's still locked</summary><div>DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a> your Stripe receipt and we'll unlock it. If you bought it on another phone, use <span class="ui">More ▾</span> → <span class="ui">📱 Use on my other devices</span> on that phone.</div></details>
+<details><summary>Runners can't see the coach in group mode</summary><div>Everyone needs to type the exact same group code (capital letters, dashes and all) and be online. Have everyone tap <span class="ui">Leave group</span> and join again if it says it lost the connection.</div></details>
+</section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Is it an app? Do I download it?</summary><div>It's a website, so there's nothing to download. Open it in Safari or Chrome on your phone. You can add it to your home screen so it opens like an app (<a href="#home">how</a>).</div></details>
+<details><summary>Does it keep working with my phone locked?</summary><div>Yes. Start the workout, lock your phone, and the beeps, rest and next reps keep going. You can also turn on the live workout card on your lock screen. The one exception is the spoken "3, 2, 1, go", which needs the screen on.</div></details>
+<details><summary>Does it use GPS or track where I am?</summary><div>No. It doesn't use GPS or your location. The beeps play at the exact times you should pass each mark at your target pace, and you compare where you are when it beeps. That keeps it accurate on any track and saves your battery.</div></details>
+<details><summary>How much does it cost?</summary><div>$2.99 one time. No subscription, and you get every future update. Right now you also get a free week of sprint workouts when you buy: DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a> your receipt and your event.</div></details>
+<details><summary>Can I try it first?</summary><div>Yes. In the unlock box, enter your email under <span class="ui">Try one workout free</span> to unlock one full workout. It's one free workout per person.</div></details>
+<details><summary>What do you do with my email?</summary><div>We only use it to reach you about the Pace Beeper and Programmed4Speed. We don't sell it or share it.</div></details>
+<details><summary>Will it work on my phone?</summary><div>Yes, on iPhone and Android, in Safari or Chrome. It also works on tablets and computers.</div></details>
+<details><summary>Do I need headphones?</summary><div>No. The phone speaker works fine, even in your hand or on the ground at the line. Earbuds work too (try the Deep thump sound).</div></details>
+<details><summary>Can I use it on more than one phone?</summary><div>Yes. After you buy it, open <span class="ui">More ▾</span> → <span class="ui">📱 Use on my other devices</span> and open that link on your other phone, tablet or computer.</div></details>
+<details><summary>Does my whole team need to buy it for group mode?</summary><div>Each runner's phone needs to be unlocked to run in group mode. The coach can watch and send workouts without unlocking. DM us about team setups.</div></details>
+<details><summary>Can I use it for distance workouts or a different track?</summary><div>Yes. Any distance works, and you can set the beep to any spacing (every 100 m, every 200 m, and so on). The track picture shows a standard 400 m track, lane 1.</div></details>
+<details><summary>Does it work without internet?</summary><div>Load the page with a connection first. Group mode always needs internet, because the phones talk to each other through it.</div></details>
+<details><summary>Can I get a refund?</summary><div>All sales are final. That's why you can try one workout free first.</div></details>
+<details><summary>I have an idea for a feature</summary><div>Please send it! The Pace Beeper is still in beta and a lot of features came from athletes and coaches. DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a>.</div></details>
+<p><a class="top" href="#quick">↑ Back to the top</a></p>
+</section>
+
+</main>
+<footer>P4S Pace Beeper by <a href="https://programmed4speed-cpu.github.io/">Programmed4Speed</a> · Questions? DM <a href="https://ig.me/m/programmed4speed">@programmed4speed</a></footer>
+</body>
+</html>
