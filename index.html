@@ -51,7 +51,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 .fs-mix .uni{display:none}.savebox{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.savebox input{flex:1 1 180px;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.savebox[hidden],.mysaved[hidden],.gsent[hidden]{display:none}.tbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
 .mysaved{margin:6px 0 12px}.mysaved h3{margin:0 0 6px;font-size:16px}.savedlist{display:flex;flex-wrap:wrap;gap:8px}.sv{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}.sv .ld{min-height:40px;padding:0 6px 0 14px;border:0;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;text-align:left}.sv .ld small{display:block;font-weight:500;font-size:12px;opacity:.7}.sv .rm{min-height:40px;width:36px;border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer}
 .gsent{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--red);font-size:15px}.rlab{grid-column:1/-1}.rrow{display:flex;gap:8px}.rrow input{flex:1;min-width:0}.runit{width:auto!important;flex:0 0 auto;min-width:68px;padding-right:22px!important}.runit.sm{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:30px;min-width:0;padding:2px 18px 2px 6px!important;font-size:13px;border-radius:8px}.rhd{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.est{margin:8px 0 0;font-size:16px;font-weight:600;opacity:.92}.xqr{display:flex;justify-content:center;margin:14px 0;min-height:40px}.xqr img,.xqr canvas{background:#fff;padding:10px;border-radius:12px;width:220px;height:220px}.lsb.xbtns{display:grid;grid-template-columns:1fr;gap:8px}.xbtns .btn{width:100%;font-size:20px;min-height:48px}.xdev{margin-top:14px}.presets[hidden]{display:none}
-.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uGo,#doneShare{background:var(--red);color:#fff}
+.ubuy{display:flex;align-items:center;justify-content:center;text-decoration:none}.ux{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:28px;color:var(--mut);cursor:pointer}#uBuy,#doneShare{background:var(--red);color:#fff}
 .lsd .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}#lsYes,#xCopy{background:var(--red);color:#fff}.lsd::backdrop{background:rgba(0,0,0,.55)}.lsd h2{font-size:30px;margin-bottom:8px}.lsd p{margin:0 0 10px}.lsd .small{font-size:14px;color:var(--mut)}.lsb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.lsb .btn{flex:1}
 .p4s{display:inline-block;margin-bottom:8px;color:var(--red);font-weight:600;text-decoration:none}
 .p4s:hover{text-decoration:underline}
@@ -84,7 +84,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
   <a class="p4s" href="https://programmed4speed-cpu.github.io/">&larr; Programmed4Speed</a>
   <h1>P4S Pace Beeper <span class="beta">Beta</span></h1>
   <p class="lede">Set your workout, press start, and run to the beeps. Countdown, splits and rest are handled for you.</p>
-  <div class="offer" id="offer"><span id="offerTxt"><b>FREE for the first users with a code.</b> DM @programmed4speed for yours, or buy it once for $2.99.</span><button type="button" class="obtn" id="offerBtn">Unlock</button></div>
+  <div class="offer" id="offer"><span id="offerTxt"><b>$2.99 once, yours forever.</b> Bonus: buy it and DM @programmed4speed for a free week of sprint workouts.</span><button type="button" class="obtn" id="offerBtn">Unlock</button></div>
 </div></header>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap tabrow" role="tablist"><button type="button" role="tab" data-tab="workout" class="on" aria-selected="true">Workout</button><button type="button" role="tab" data-tab="group" aria-selected="false">Group <span class="gbadge" id="gbadge" hidden></span></button><button type="button" role="tab" data-tab="calc" aria-selected="false">Pace calculator</button></div></nav>
 
@@ -109,11 +109,12 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
     <dialog id="ud" class="lsd" aria-labelledby="udT">
       <h2 id="udT">Unlock the P4S Pace Beeper</h2>
       <p class="small" id="uTrial" hidden>You've used your free workout. Unlock it to keep training.</p>
-      <div class="freebox"><b>Get it FREE with a code</b><span>The first users get it free. DM <b>@programmed4speed</b> on Instagram for your free code, then type it in the box below.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM for my free code</a></div>
-      <p><b>Or buy it for $2.99, one time.</b> Pay securely with Stripe and it unlocks right away. No code needed, you never pay again, and you get every future update.</p>
-      <label>Have a code from our DMs? Enter it here<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
+      <p><b>Buy it for $2.99, one time.</b> Pay securely with Stripe and it unlocks right away. No code needed, you never pay again, and you get every future update.</p>
+      <div class="freebox"><b>Bonus: a free week of sprint workouts</b><span>After you buy, DM <b>@programmed4speed</b> your receipt and your event, and we'll send you a week of sprint workouts built for you.</span><a href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM @programmed4speed</a></div>
+      <label>Have a code? Enter it here<input id="ucode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P4S-XXXX-XXXX"></label>
       <p class="small" id="umsg" role="status"></p>
-      <div class="lsb"><button class="btn" id="uGo" type="button">Unlock</button><a class="btn ghost ubuy" id="uBuy" href="https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06">Buy for $2.99</a></div>
+      <div class="lsb"><a class="btn ubuy" id="uBuy" href="https://buy.stripe.com/fZubJ13maaDs8jc2ej5EY06">Buy $2.99</a><button class="btn ghost" id="uGo" type="button">Use code</button></div>
+      <p class="small" style="margin-top:12px">Paid but still locked? DM <b>@programmed4speed</b> your receipt and we'll unlock it for you.</p>
       <button class="ux" id="uClose" type="button" aria-label="Close">×</button>
     </dialog>
     <dialog id="xd" class="lsd" aria-labelledby="xdT">
@@ -586,9 +587,9 @@ function useTrial(){try{localStorage.setItem(TK,String(Date.now()))}catch(e){}tr
 function canRun(){return unlocked()||!trialUsed()}
 function offerUI(){const o=document.getElementById('offer');if(!o)return;const t=document.getElementById('offerTxt'),b=document.getElementById('offerBtn');
  if(unlocked()){o.classList.add('done');t.innerHTML='<b>Unlocked for good.</b> Thanks for supporting P4S.';b.hidden=true}
- else if(!trialUsed()){o.classList.remove('done');t.innerHTML="<b>Your first workout is free.</b> After that it's $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock'}
- else if(TRIAL_ON){o.classList.remove('done');t.innerHTML="<b>You've used your free workout.</b> Unlock it for $2.99 once, or DM us for a free code.";b.hidden=false;b.textContent='Unlock now'}
- else{o.classList.remove('done');t.innerHTML='<b>FREE for the first users with a code.</b> DM @programmed4speed for yours, or buy it once for $2.99.';b.hidden=false;b.textContent='Unlock'}}
+ else if(!trialUsed()){o.classList.remove('done');t.innerHTML="<b>Your first workout is free.</b> After that it's $2.99 once, yours forever.";b.hidden=false;b.textContent='Unlock'}
+ else if(TRIAL_ON){o.classList.remove('done');t.innerHTML="<b>You've used your free workout.</b> Unlock it for $2.99 once, yours forever.";b.hidden=false;b.textContent='Unlock now'}
+ else{o.classList.remove('done');t.innerHTML='<b>$2.99 once, yours forever.</b> Bonus: buy it and DM @programmed4speed for a free week of sprint workouts.';b.hidden=false;b.textContent='Unlock'}}
 const unlocked=()=>{let h='';try{h=localStorage.getItem(UK)||''}catch(e){}if(UH.has(h))return true;const c=ckGet();if(UH.has(c)){saveUnlock(c);return true}return false};
 async function hcode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 if(BUY_URL)$('uBuy').href=BUY_URL;
